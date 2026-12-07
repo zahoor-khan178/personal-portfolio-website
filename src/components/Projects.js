@@ -1,116 +1,164 @@
 
-
-import {Link} from 'react-router-dom'; 
+import { Link } from 'react-router-dom';
 import '../Css/projects.css';
 
+// Project thumbnails
+import budgetTrackerApp from '../thumbnails/budget summary.png';
+import ecommerceApp from '../thumbnails/ecommerce app.png';
+import textUtils from '../thumbnails/textutils.png';
+import crudApp from '../thumbnails/Crud application.png';
 
-import budget_tracker_app from '../thumbnails/budget summary.png';
-import ecommerce_app from '../thumbnails/ecommerce app.png';
-import textutils from '../thumbnails/textutils.png';
-import crud_app from '../thumbnails/Crud application.png';
-
-
-
-
+// Technology icons
 import reactLogo from '../icons/react.svg';
 import nodeLogo from '../icons/node.js.png';
 import expressLogo from '../icons/express.js.png';
 import mongodbLogo from '../icons/mongodb.png';
 
+// Reusable technology list
+const mernStack = [
+    { name: 'MongoDB', icon: mongodbLogo },
+    { name: 'Express.js', icon: expressLogo },
+    { name: 'React.js', icon: reactLogo },
+    { name: 'Node.js', icon: nodeLogo }
+];
+
+// Project data
+const projects = [
+    {
+        id: 1,
+        title: 'Budget Tracker App',
+        image: budgetTrackerApp,
+        alt: 'Budget Tracker application dashboard',
+        description:
+            'A full-stack budget management application that enables users to track income and expenses, monitor their financial activities, and manage their budgets. Implemented JWT-based authentication and authorization to provide secure access to user accounts and financial data.',
+        technologies: mernStack,
+        route: '/budget'
+    },
+    {
+        id: 2,
+        title: 'E-commerce Website',
+        image: ecommerceApp,
+        alt: 'E-commerce website interface',
+        description:
+            'A full-stack e-commerce application that provides an online shopping platform with product management and essential store functionalities. Developed RESTful APIs and integrated JWT-based authentication to secure application resources and user access.',
+        technologies: mernStack,
+        route: '/ecommerce'
+    },
+    {
+        id: 3,
+        title: 'TextUtils',
+        image: textUtils,
+        alt: 'TextUtils application interface',
+        description:
+            'A React-based text utility application designed to help users manipulate and analyze text efficiently. It provides useful text-processing functionalities through an interactive interface, allowing users to perform common text operations quickly.',
+        technologies: [
+            { name: 'React.js', icon: reactLogo }
+        ],
+        route: '/textutils'
+    },
+    {
+        id: 4,
+        title: 'CRUD Application',
+        image: crudApp,
+        alt: 'CRUD application interface',
+        description:
+            'A full-stack CRUD application that allows users to manage registration records efficiently. Implemented backend operations for creating, retrieving, updating, and deleting records, with MongoDB used for persistent data storage.',
+        technologies: mernStack,
+        route: '/crud'
+    }
+];
+
 const Projects = () => {
-
-
-
     return (
-        <div className="projects-section" id='projects'>
-            <h1 className="projects-section-heading">Projects</h1>
-            <p className='project-section-descript'>A collection of my full-stack projects built with the MERN stack (MongoDB, Express.js, React, Node.js). These projects showcase my skills in building scalable APIs, interactive user interfaces, secure authentication systems, and efficient database management.</p>
+        <section className="projects-section" id="projects">
 
+            {/* Section Heading */}
+            <div className="projects-header">
+                <h1 className="projects-section-heading">
+                    My Projects
+                </h1>
+
+                <p className="project-section-descript">
+                    A collection of my web development projects
+                    showcasing my experience in building responsive
+                    user interfaces, RESTful APIs, full-stack
+                    applications, and database-driven solutions.
+                </p>
+            </div>
+
+            {/* Projects Grid */}
             <div className="projects-container">
 
-                <div className="project project1">
+                {projects.map((project) => (
 
-                    <img src={budget_tracker_app} alt="budget" className='project-image budget-img' />
-                    <div className='project-detail'>
-                        <h3 className='project-heading'>Budget Tracker app</h3>
-                        <p className='project-dectiption budget-decription'> This is a full-stack budget tracker application built using the MERN stack. It allows users to track their income and expenses. This project leverages JWTs for secure authentication and authorization.</p>
+                    <article className="project" key={project.id}>
 
-                        <div className='project-icons'>
-                             <img src={mongodbLogo} alt='mongogdb logo'></img>
-                            <img src={expressLogo} alt='express.js logo'></img>
-                            <img src={reactLogo} alt='react.js logo'></img>
-                            <img src={nodeLogo} alt='node.js logo'></img>
+                        {/* Project Image */}
+                        <div className="project-image-wrapper">
+                            <img
+                                src={project.image}
+                                alt={project.alt}
+                                className="project-image"
+                                loading="lazy"
+                            />
+                        </div>
+
+                        {/* Project Details */}
+                        <div className="project-detail">
+
+                            <h3 className="project-heading">
+                                {project.title}
+                            </h3>
+
+                            <p className="project-description">
+                                {project.description}
+                            </p>
+
+                            {/* Technologies */}
+                            <div className="project-technologies">
+
+                                <span className="technology-label">
+                                    Technologies Used
+                                </span>
+
+                                <div className="project-icons">
+
+                                    {project.technologies.map((tech) => (
+                                        <div
+                                            className="project-tech-item"
+                                            key={tech.name}
+                                            title={tech.name}
+                                        >
+                                            <img
+                                                src={tech.icon}
+                                                alt={tech.name}
+                                            />
+                                            <span>{tech.name}</span>
+                                        </div>
+                                    ))}
+
+                                </div>
+                            </div>
+
+                            {/* View Details */}
+                            <Link
+                                to={project.route}
+                                className="project-button"
+                            >
+                                View Details
+                                <span aria-hidden="true"> ↗</span>
+                            </Link>
 
                         </div>
 
-                       
-                     <Link to="/budget" className='project-button'>view detail</Link>
-                        
-                    </div>
+                    </article>
 
-
-                </div>
-
-                <div className="project project2">
-
-                    <img src={ecommerce_app} alt="ecommerce" className='project-image ecommerce-img' />
-                      <div className='project-detail'>
-                        <h3 className='project-heading'>Ecommerce Website</h3>
-                        <p className='project-dectiption budget-decription'> This E-Commerce project is built using the MEARN stack. It provides a comprehensive platform for managing products in an online store, secured with JSON Web Tokens (JWT)</p>
-
-                        <div className='project-icons'>
-                               <img src={mongodbLogo} alt='mongogdb logo'></img>
-                            <img src={expressLogo} alt='express.js logo'></img>
-                            <img src={reactLogo} alt='react.js logo'></img>
-                            <img src={nodeLogo} alt='node.js logo'></img>
-
-                        </div>
-
-                       <Link to="/ecommerce" className='project-button'>view detail</Link>
-                    </div>
-                </div>
-                <div className="project project3">
-                    <img src={textutils} alt="textutils" className='project-image textutils-img' />
-                     <div className='project-detail'>
-                        <h3 className='project-heading'>TextUtils</h3>
-                        <p className='project-dectiption budget-decription'> TextUtils is a text analyzing tool developed to help users manipulate and analyze their text efficiently.</p>
-
-                        <div className='project-icons'>
-                             <img src={mongodbLogo} alt='mongogdb logo'></img>
-                            <img src={expressLogo} alt='express.js logo'></img>
-                            <img src={reactLogo} alt='react.js logo'></img>
-                            <img src={nodeLogo} alt='node.js logo'></img>
-
-                        </div>
-
-                       <Link to="/textutils" className='project-button'>view detail</Link>
-                    </div>
-                </div>
-                <div className="project project4">
-                    <img src={crud_app} alt="crud" className='project-image crud-img' />
-                     <div className='project-detail'>
-                        <h3 className='project-heading'>Crud Application</h3>
-                        <p className='project-dectiption budget-decription'> This full stack CRUD application allows users to manage their registration details effectively. </p>
-
-                        <div className='project-icons'>
-                          <img src={mongodbLogo} alt='mongogdb logo'></img>
-                            <img src={expressLogo} alt='express.js logo'></img>
-                            <img src={reactLogo} alt='react.js logo'></img>
-                            <img src={nodeLogo} alt='node.js logo'></img>
-
-                        </div>
-
-                       <Link to="/crud" className='project-button'>view detail</Link>
-                    </div>
-                </div>
-
-
-
+                ))}
 
             </div>
 
-        </div>
-    )
-}
+        </section>
+    );
+};
 
 export default Projects;

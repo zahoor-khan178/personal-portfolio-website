@@ -1,382 +1,557 @@
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --about-accent: #d5ff4f;
+    --about-cyan: #00e1ff;
+    --about-card: rgb(2, 38, 39);
+    --about-text: #d5e2e2;
+}
+
+.about-section,
+.technologies-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    color: white;
+    box-sizing: border-box;
+    scroll-margin-top: 100px;
+}
+
+.about-section {
+    padding: 55px 0 35px;
+}
+
+.technologies-section {
+    padding: 45px 0 65px;
+}
+
+.about-section *,
+.technologies-section * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   ABOUT CONTAINER
+========================================= */
+
 .about-container {
-  padding: 0;
-  margin: 0;
-  width: 100vw;
-  z-index: 2;
-  scroll-margin-top: 15vw;
-}
+    width: 82%;
+    max-width: 1150px;
 
-.technologies {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  scroll-margin-top: 5vw;
-}
+    padding: 35px 45px;
 
-.technologies > h3 {
-  font-family: Arial, Helvetica, sans-serif;
-}
+    background: linear-gradient(
+        135deg,
+        rgb(2, 38, 39),
+        rgb(3, 48, 51)
+    );
 
-.inner-section {
-  width: 90vw;
-  height: fit-content;
-  background-color: rgb(46, 42, 42);
-}
-
-.inner-section:hover {
-  background-color: rgb(255, 255, 255);
-  background-color: rgb(9, 70, 94);
-  color: black;
-  color: white;
-}
-
-.inner-section > h6 {
-  position: relative;
-  border-bottom: 1.5px solid rgb(10, 165, 217);
-  font-family: Arial, Helvetica, sans-serif;
-  width: 100%;
-  text-align: center;
-}
-
-@media screen and (max-width:480px) and (min-width:0px) {
-  .about-container {
-    color: white;
-    border-radius: 10px;
-    height: fit-content;
-    margin-top: 0vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  #about-heading {
-    font-size: 6vw;
-    color: rgb(33, 31, 31);
-    color: white;
-    padding: 3vw 10vw;
-    border-radius: 5px;
-  }
-
-  #about-description {
-    text-align: justify;
-    font-size: 3vw;
-    padding: 0 4vw;
-    line-height: 4vw;
-    color: rgb(41, 237, 172);
-    color: rgb(224, 223, 223);
-    margin-top: -4vw;
-  }
-
-  .technologies {
-    color: white;
-    margin-top: 0vh;
-    scroll-margin-top: 28vw;
-  }
-
-  .technologies > h3 {
-    font-size: 6vw;
-    padding: 3vw;
-  }
-
-  .inner-sections-container {
-    width: fit-content;
-    height: fit-content;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    justify-items: center;
-    align-items: center;
-    column-gap: 3vw;
-    row-gap: 3vw;
-    margin-top: 0vh;
-  }
-
-  .inner-section {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    row-gap: 0;
-    height: 45vw;
-    width: 45vw;
-    padding: 0;
-    margin: 0;
+    border: 1px solid rgba(180, 210, 210, 0.3);
     border-radius: 20px;
-  }
 
-  .inner-section > h6 {
-    font-size: 3.5vw;
-    margin: 0;
-    padding: 1.5vh 0;
-  }
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
 
-  .logo-div > img {
-    height: 18vw;
-    width: 18vw;
-    object-fit: contain;
-    border: none;
-  }
-
-  .logo-div {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    column-gap: 4vw;
-    margin-top: 0vw;
-    height: 100%;
-    width: 100%;
-  }
-
-  .front-end-logos {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    justify-items: center;
-    align-items: center;
-    row-gap: 0vh;
-    column-gap: 0vw;
-    margin-top: 0;
-    width: 80%;
-  }
-
-  .front-end-logos > img {
-    width: 14vw;
-    height: 14vw;
-  }
-}
-
-@media screen and (max-width:768px) and (min-width:481px) {
-  .about-container {
-    color: white;
-    border-radius: 10px;
-    height: fit-content;
-    margin-top: 0vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  #about-heading {
-    font-size: 5vw;
-    color: rgb(33, 31, 31);
-    color: white;
-    padding: 3vw 10vw;
-    border-radius: 5px;
-    background-color: none;
-  }
-
-  #about-description {
-    text-align: justify;
-    font-size: 2.5vw;
-    padding: 0 4vw;
-    line-height: 3.7vw;
-    color: rgb(41, 237, 172);
-    color: rgb(224, 223, 223);
-    margin-top: -4vw;
-  }
-
-  .technologies {
-    color: white;
-    margin-top: 0vh;
-    scroll-margin-top: 15vw;
-  }
-
-  .technologies > h3 {
-    font-size: 5vw;
-    padding: 3vw;
-  }
-
-  .inner-sections-container {
-    width: fit-content;
-    height: fit-content;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    justify-items: center;
-    align-items: center;
-    column-gap: 3vw;
-    row-gap: 3vw;
-    margin-top: 0vh;
-  }
-
-  .inner-section {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    row-gap: 0;
-    height: 45vw;
-    width: 45vw;
-    padding: 0;
-    margin: 0;
-    border-radius: 20px;
-  }
-
-  .inner-section > h6 {
-    font-size: 3vw;
-    margin: 0;
-    padding: 1.5vh 0;
-  }
-
-  .logo-div > img {
-    height: 18vw;
-    width: 18vw;
-    object-fit: contain;
-    border: none;
-  }
-
-  .logo-div {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    column-gap: 4vw;
-    margin-top: 0vw;
-    height: 100%;
-    width: 100%;
-  }
-
-  .front-end-logos {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    justify-items: center;
-    align-items: center;
-    row-gap: 0vh;
-    column-gap: 0vw;
-    margin-top: 0;
-    width: 80%;
-  }
-
-  .front-end-logos > img {
-    width: 14vw;
-    height: 14vw;
-  }
+    position: relative;
+    overflow: hidden;
 }
 
 
+/* Subtle Background Decoration */
 
-@media screen and (min-width:768px) {
-  .about-container {
-    display: none;
-    color: white;
-    border-radius: 10px;
-    height: fit-content;
-    margin-top: 10vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    width: 60vw;
-    padding: 2vw;
-  }
+.about-container::after {
+    content: '';
 
-  #about-heading {
-    font-size: 2vw;
-    color: rgb(33, 31, 31);
-    color: white;
-    padding: 1vw;
-    border-radius: 10px;
-    font-weight: 500;
-    margin-top: 0vw;
-    text-align: left;
-  }
+    position: absolute;
 
-  #about-description {
-    text-align: justify;
-    font-size: 1vw;
-    line-height: 1.8vw;
-    width: 100%;
-    color: rgb(228, 222, 222);
-    color: rgb(255, 255, 255);
-    margin-top: 0vh;
-  }
+    width: 220px;
+    height: 220px;
 
-  .technologies {
-    color: white;
-    margin-top: 0vw;
-    row-gap: 1vh;
-  }
+    top: -140px;
+    right: -70px;
 
-  .inner-sections-container {
-    width: 70vw;
-    height: fit-content;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    column-gap: 0vw;
-    row-gap: 2vw;
-    justify-items: center;
-    padding-bottom: 5vw;
-    margin-top: 2vw;
-  }
+    border-radius: 50%;
 
-  .technologies > h3 {
-    font-size: 1.8vw;
-    font-weight: 550;
-    width: 100%;
+    background: rgba(213, 255, 79, 0.06);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.about-header,
+.technologies-header {
     text-align: center;
-  }
+    position: relative;
+    z-index: 1;
+}
 
-  .inner-section {
+.section-subtitle {
+    display: block;
+
+    color: var(--about-accent);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+#about-heading,
+.technologies-header h2 {
+    color: white;
+
+    font-size: clamp(27px, 2.5vw, 34px);
+
+    font-weight: 600;
+
+    margin: 0;
+}
+
+.about-divider {
+    width: 65px;
+    height: 3px;
+
+    background: var(--about-accent);
+
+    border-radius: 10px;
+
+    margin: 16px auto 0;
+}
+
+
+/* =========================================
+   ABOUT DESCRIPTION
+========================================= */
+
+.about-content {
+    margin-top: 28px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.about-content p {
+    color: var(--about-text);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    font-weight: 300;
+
+    text-align: justify;
+
+    margin: 0 0 17px;
+}
+
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
+.highlight-text {
+    color: var(--about-accent);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   TECHNOLOGIES SECTION
+========================================= */
+
+.technologies-container {
+    width: 82%;
+    max-width: 1150px;
+}
+
+.technologies-header {
+    margin-bottom: 35px;
+}
+
+.technologies-header h2 {
+    margin-top: 5px;
+}
+
+.technologies-header > p {
+    color: #b5c7cc;
+
+    font-size: 14px;
+
+    margin: 12px 0 0;
+}
+
+
+/* =========================================
+   TECHNOLOGY GRID
+========================================= */
+
+.technology-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+
+    gap: 22px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================
+   INDIVIDUAL TECHNOLOGY CARD
+========================================= */
+
+.technology-card {
+    min-width: 0;
+
+    background: linear-gradient(
+        145deg,
+        rgb(2, 38, 39),
+        rgb(3, 48, 51)
+    );
+
+    border: 1px solid rgba(180, 210, 210, 0.25);
+
+    border-radius: 17px;
+
+    padding: 23px 18px;
+
     display: flex;
     flex-direction: column;
-    width: 90%;
-    height: 90%;
-    padding: 1vw 0;
-    border-radius: 20px;
-    border: 1px solid rgb(165, 163, 163);
-  }
 
-  .inner-section > h6 {
-    font-size: 1vw;
-    padding-bottom: 1vw;
-    justify-self: flex-start;
-    border-bottom: 1px solid red;
-    margin-bottom: 4vw;
-    row-gap: -3vw;
-  }
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
+}
 
-  .logo-div > img {
-    width: 5vw;
-    height: 5vw;
-    object-fit: contain;
-    border: none;
-  }
+.technology-card:hover {
+    transform: translateY(-6px);
 
-  .logo-div {
+    border-color: var(--about-accent);
+
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Card Heading */
+
+.technology-card h3 {
+    color: var(--about-accent);
+
+    font-size: 16px;
+    font-weight: 500;
+
+    text-align: center;
+
+    padding-bottom: 14px;
+    margin: 0 0 20px;
+
+    border-bottom: 1px solid rgba(0, 225, 255, 0.4);
+}
+
+
+/* =========================================
+   TECHNOLOGY ITEMS
+========================================= */
+
+.technology-list {
     display: flex;
-    flex-direction: row;
+
+    flex-wrap: wrap;
+
     justify-content: center;
     align-items: center;
-    column-gap: 1vw;
-    margin-top: 0vw;
-    justify-self: flex-start;
-  }
 
-  .front-end-logos {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    row-gap: 2vw;
-    column-gap: 2vw;
-    margin-top: -2vw;
-    justify-items: center;
+    gap: 20px 18px;
+
+    flex: 1;
+}
+
+.technology-item {
+    width: 85px;
+
+    display: flex;
+    flex-direction: column;
+
     align-items: center;
-    width: fit-content;
-    align-self: center;
-    justify-self: start;
-  }
+    justify-content: center;
 
-  .front-end-logos > img {
-    margin-top: 0;
-    width: 4vw;
-    height: 4vw;
+    gap: 10px;
+
+    text-align: center;
+}
+
+.technology-logo {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 14px;
+
+    transition: transform 0.3s ease,
+                background-color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.technology-logo img {
+    width: 100%;
+    height: 100%;
+
     object-fit: contain;
-    border-radius: 10px;
-  }
+}
+
+.technology-item span {
+    color: #d5e2e2;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+.technology-item:hover .technology-logo {
+    transform: translateY(-4px) scale(1.07);
+
+    background: rgba(213, 255, 79, 0.1);
+
+    border-color: rgba(213, 255, 79, 0.5);
+}
+
+.technology-item:hover span {
+    color: var(--about-accent);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .about-section,
+    .technologies-section {
+        scroll-margin-top: 85px;
+    }
+
+    .about-section {
+        padding: 40px 0 25px;
+    }
+
+    .technologies-section {
+        padding: 35px 0 50px;
+    }
+
+    .about-container,
+    .technologies-container {
+        width: 88%;
+    }
+
+    .about-container {
+        padding: 30px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .technology-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(200px, 1fr)
+        );
+
+        gap: 18px;
+    }
+
+    .technology-card {
+        padding: 20px 15px;
+    }
+
+    .technology-logo {
+        width: 58px;
+        height: 58px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .about-section {
+        padding: 30px 0 20px;
+    }
+
+    .technologies-section {
+        padding: 30px 0 45px;
+    }
+
+    .about-container,
+    .technologies-container {
+        width: 91%;
+    }
+
+    .about-container {
+        padding: 27px 22px;
+        border-radius: 17px;
+    }
+
+    .section-subtitle {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    #about-heading,
+    .technologies-header h2 {
+        font-size: 27px;
+    }
+
+    .about-content {
+        margin-top: 23px;
+    }
+
+    .about-content p {
+        font-size: 13px;
+        line-height: 1.8;
+        text-align: left;
+        margin-bottom: 15px;
+    }
+
+    .technologies-header {
+        margin-bottom: 27px;
+    }
+
+    .technologies-header > p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .technology-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .technology-card {
+        padding: 19px 10px;
+        border-radius: 14px;
+    }
+
+    .technology-card h3 {
+        font-size: 13px;
+        min-height: 38px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding-bottom: 12px;
+        margin-bottom: 17px;
+    }
+
+    .technology-list {
+        gap: 17px 8px;
+    }
+
+    .technology-item {
+        width: 70px;
+        gap: 8px;
+    }
+
+    .technology-logo {
+        width: 52px;
+        height: 52px;
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .technology-item span {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+    .about-container {
+        padding: 23px 17px;
+    }
+
+    #about-heading,
+    .technologies-header h2 {
+        font-size: 24px;
+    }
+
+    .about-content p {
+        font-size: 12px;
+    }
+
+    .technology-grid {
+        gap: 10px;
+    }
+
+    .technology-card {
+        padding: 16px 7px;
+    }
+
+    .technology-card h3 {
+        font-size: 12px;
+    }
+
+    .technology-item {
+        width: 62px;
+    }
+
+    .technology-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .technology-item span {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .technology-card,
+    .technology-logo,
+    .technology-item span {
+        transition: none !important;
+    }
+
 }

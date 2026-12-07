@@ -1,253 +1,533 @@
 
-/* --- Contacts Section Base --- */
+/* =====================================
+   CONTACT SECTION
+===================================== */
+
 .contacts-section {
     width: 100%;
-    height: fit-content;
-    color: white;
+    padding: 75px 20px;
+    box-sizing: border-box;
+
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: center;
-    background-color: rgb(2, 38, 39);
-    margin-top: 10vw;
-    padding-top: 3vw;
-    padding-bottom: 5vw;
-    scroll-margin-top: 4vw;
+
+    background: linear-gradient(
+        135deg,
+        rgb(2, 38, 39),
+        rgb(3, 48, 51)
+    );
+
+    color: white;
+
+    scroll-margin-top: 90px;
 }
 
-.contact-container {
-    border: 1px solid rgb(173, 172, 172);
-    width: fit-content;
-    height: fit-content;
-    padding: 1vw 2vw;
-    padding-bottom: 3vw;
-    border-radius: 10px;
-    margin-top: -1vw;
+/* =====================================
+   SECTION HEADER
+===================================== */
+
+.contacts-header {
+    max-width: 700px;
+    text-align: center;
+    margin-bottom: 45px;
 }
 
 .contacts-section-heading {
-    font-size: 2vw;
-    text-align: center;
-    margin-bottom: 4vw;
+    font-size: clamp(28px, 2.5vw, 38px);
+    font-weight: 600;
+    margin: 0 0 12px;
+    color: white;
 }
 
-/* --- Form Containers --- */
+.contacts-subheading {
+    color: #b8ccce;
+    font-size: clamp(13px, 1vw, 16px);
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =====================================
+   MAIN CONTACT CONTAINER
+===================================== */
+
+.contacts-container {
+    width: 90%;
+    max-width: 1150px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 0.9fr);
+
+    gap: 30px;
+
+    align-items: stretch;
+}
+
+/* =====================================
+   CONTACT CARDS
+===================================== */
+
+.contact-form-card,
+.contact-info-card {
+
+    background: rgba(2, 38, 39, 0.85);
+
+    border: 1px solid rgba(128, 203, 196, 0.3);
+
+    border-radius: 18px;
+
+    padding: 35px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+
+}
+
+/* =====================================
+   CARD HEADINGS
+===================================== */
+
+.contact-card-heading {
+    font-size: 22px;
+    font-weight: 600;
+    color: #d5ff4f;
+    margin: 0 0 10px;
+}
+
+.contact-card-description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #b8ccce;
+    margin: 0 0 30px;
+}
+
+/* =====================================
+   CONTACT FORM
+===================================== */
+
 .email-container {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    row-gap: 0vw;
-    align-items: center;
-    padding: 0;
+    gap: 22px;
 }
 
-.name-container, 
-.email-div, 
-.text-area-container {
+.form-group {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    row-gap: 0vw;
-    padding: 0;
-    margin: 0;
-    height: fit-content;
-    width: fit-content;
+    gap: 9px;
 }
 
-/* --- Input Fields --- */
-.name-field, 
-.email-field {
-    width: 30vw;
-    height: 2vw;
-    border-radius: 5px;
-    margin: 1vw 0;
-    padding-left: 1vw;
-    color: rgb(202, 196, 196);
-    border: 1px solid white;
-    background-color: rgb(2, 38, 39);
-    text-align: center;
+.form-group label {
+    color: #e6eeee;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-.email-text-area {
-    width: 30vw;
-    height: 8vw;
-    border-radius: 5px;
-    margin: 1vw 0;
-    padding-left: 1vw;
-    border: 1px solid white;
-    background-color: rgb(2, 38, 39);
-    color: rgb(238, 232, 232);
+.form-group label span {
+    color: #d5ff4f;
 }
+
+/* Input Fields */
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    box-sizing: border-box;
+
+    background: rgba(9, 70, 94, 0.4);
+
+    border: 1px solid rgba(128, 203, 196, 0.3);
+
+    border-radius: 9px;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.form-group input {
+    min-height: 48px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9db3b5;
+}
+
+/* Input Focus */
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color: #00e1ff;
+
+    background: rgba(9, 70, 94, 0.7);
+
+    box-shadow: 0 0 0 3px rgba(0, 225, 255, 0.1);
+
+}
+
+/* =====================================
+   SEND BUTTON
+===================================== */
 
 .email-button {
-    width: 30vw;
-    height: 3vw;
-    border-radius: 5px;
-    border: 1px solid white;
-    margin-top: 1vw;
-    padding-left: 1vw;
-    background-color: rgb(7, 70, 95);
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
 
-sup {
-    color: red;
-    font-size: 1vw;
-}
+    width: 100%;
 
-/* --- Hyperlinks & Socials --- */
-.hyperlinks-container {
-    width: 80%;
-    height: fit-content;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    align-items: center;
-    justify-items: flex-start;
-    padding-left: 20vw;
-    margin-top: 10vw;
-    row-gap: 1vw;
-}
+    min-height: 48px;
 
-.hyperlinks-container > div {
-    width: fit-content;
+    padding: 12px 20px;
+
     display: flex;
-    flex-direction: row;
-    align-items: center;
     justify-content: center;
-    column-gap: 2px;
+    align-items: center;
+
+    gap: 12px;
+
+    border: 1px solid #d5ff4f;
+
+    border-radius: 9px;
+
+    background: #d5ff4f;
+
+    color: #102d2c;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
 }
 
-.inner-div > img {
-    width: 2vw;
-    height: 2vw;
+.email-button:hover:not(:disabled) {
+
+    background: transparent;
+
+    color: #d5ff4f;
+
+    transform: translateY(-3px);
+
 }
 
-.inner-div > a, 
-p {
-    color: white;
-    font-size: 1vw;
+.email-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   FORM STATUS
+===================================== */
+
+.form-status {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.form-status.success {
+    color: #d5ff4f;
+}
+
+.form-status.error {
+    color: #ff8585;
+}
+
+/* =====================================
+   CONTACT INFORMATION
+===================================== */
+
+.contact-info-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Individual Contact Item */
+
+.contact-detail-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    background: rgba(9, 70, 94, 0.4);
+
+    border: 1px solid rgba(128, 203, 196, 0.15);
+
     text-decoration: none;
+
+    min-width: 0;
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+
 }
 
-.inner-div > a:hover {
-    color: rgb(0, 183, 255);
+.contact-detail-item:hover {
+
+    transform: translateX(5px);
+
+    background: rgba(9, 85, 103, 0.8);
+
+    border-color: #80cbc4;
+
 }
 
-/* --- Mobile (max-width: 480px) --- */
+/* Contact Icons */
+
+.contact-icon-wrapper {
+
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(213, 255, 79, 0.1);
+
+    border-radius: 10px;
+
+}
+
+.contact-icon-wrapper img {
+
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+
+}
+
+/* Contact Text */
+
+.contact-detail-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-detail-text h4 {
+
+    color: #d5ff4f;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin: 0 0 5px;
+
+}
+
+.contact-detail-text p {
+
+    color: #d3e2e2;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* Arrow */
+
+.contact-arrow {
+
+    color: #80cbc4;
+
+    font-size: 19px;
+
+    transition: transform 0.3s ease;
+
+}
+
+.contact-detail-item:hover .contact-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* =====================================
+   CONTACT FOOTER
+===================================== */
+
+.contact-footer {
+
+    margin-top: auto;
+
+    padding-top: 25px;
+
+}
+
+.contact-footer p {
+
+    color: #b8ccce;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin: 0;
+
+    border-top: 1px solid rgba(128, 203, 196, 0.25);
+
+    padding-top: 20px;
+
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+    .contacts-section {
+        padding: 60px 15px;
+    }
+
+    .contacts-container {
+        width: 95%;
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        gap: 22px;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+        padding: 28px;
+    }
+
+    .contact-details-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
 @media screen and (max-width: 480px) {
+
     .contacts-section {
-        scroll-margin-top: 15vw;
-        padding: 10vw 0;
+        padding: 45px 12px;
+        scroll-margin-top: 90px;
     }
 
-    .contacts-section-heading {
-        font-size: 4vw;
+    .contacts-header {
+        margin-bottom: 30px;
+        padding: 0 10px;
+    }
+
+    .contacts-container {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+        padding: 22px 17px;
+        border-radius: 14px;
+    }
+
+    .contact-card-heading {
+        font-size: 19px;
+    }
+
+    .contact-card-description {
+        font-size: 13px;
+        margin-bottom: 23px;
     }
 
     .email-container {
-        row-gap: 8vw;
-        width: 85vw;
+        gap: 18px;
     }
 
-    .name-field, 
-    .email-field {
-        width: 80vw;
-        height: 8vw;
+    .form-group label {
+        font-size: 13px;
     }
 
-    .email-text-area {
-        width: 80vw;
-        height: 50vw;
+    .form-group input,
+    .form-group textarea {
+        font-size: 13px;
     }
 
-    .email-button {
-        width: 80vw;
-        height: 10vw;
+    .contact-details-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
-    .inner-div > a, 
-    p {
-        font-size: 3vw;
+    .contact-detail-item {
+        padding: 12px;
     }
 
-    .inner-div > img {
-        width: 8vw;
-        height: 8vw;
+    .contact-detail-text p {
+        font-size: 12px;
     }
 
-    .hyperlinks-container {
-        row-gap: 8vw;
-        padding-left: 0vw;
-        width: fit-content;
-        grid-template-columns: repeat(1, 1fr);
+    .contact-footer p {
+        font-size: 12px;
     }
 
-    .hyperlinks-container > div {
-        padding-left: 10vw;
-    }
-
-    label, 
-    button {
-        font-size: 4vw;
-    }
 }
 
-/* --- Tablet (481px to 768px) --- */
-@media screen and (max-width: 768px) and (min-width: 481px) {
-    .contacts-section {
-        scroll-margin-top: 15vw;
-        padding: 10vw 0;
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .email-button,
+    .contact-detail-item,
+    .contact-arrow,
+    .form-group input,
+    .form-group textarea {
+        transition: none;
     }
 
-    .contacts-section-heading {
-        font-size: 4vw;
-    }
-
-    .email-container {
-        row-gap: 3vw;
-    }
-
-    .name-field, 
-    .email-field {
-        width: 80vw;
-        height: 8vw;
-    }
-
-    .email-text-area {
-        width: 80vw;
-        height: 30vw;
-    }
-
-    .email-button {
-        width: 80vw;
-        height: 8vw;
-    }
-
-    .inner-div > a, 
-    p {
-        font-size: 2vw;
-    }
-
-    .inner-div > img {
-        width: 4vw;
-        height: 4vw;
-    }
-
-    .hyperlinks-container {
-        row-gap: 3vw;
-        padding: 0;
-        width: 100%;
-    }
-
-    .hyperlinks-container > div {
-        padding-left: 10vw;
-    }
-
-    label, 
-    button {
-        font-size: 3vw;
-    }
 }

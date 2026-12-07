@@ -1,5 +1,5 @@
 
-import  '../Css/services.css';
+import '../Css/services.css';
 
 import web_logo from '../thumbnails/web eng.png';
 import ui_ux from '../thumbnails/ui-ux.png';
@@ -10,68 +10,103 @@ import ecommerce_logo from '../thumbnails/ecommerce_logo.png';
 import real_time_app from '../thumbnails/real_time_app_logo.png';
 import responsive_design from '../thumbnails/responsive_design.png';
 
+const services = [
+    {
+        image: web_logo,
+        title: 'Web Development',
+        description:
+            'I develop fast, responsive, and user-friendly websites. Experienced in building SPAs and e-commerce applications using HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MongoDB.'
+    },
+    {
+        image: ui_ux,
+        title: 'UI/UX Design',
+        description:
+            'I design modern, user-focused interfaces that balance aesthetics and functionality. My focus is on creating intuitive, visually appealing, and practical digital experiences.'
+    },
+    {
+        image: restful_api,
+        title: 'RESTful API & Backend Development',
+        description:
+            'I build secure and scalable backends using Node.js and Express.js. Experienced in RESTful APIs, authentication, and integrations that ensure seamless communication between applications.'
+    },
+    {
+        image: data_design,
+        title: 'Database Design & Management',
+        description:
+            'I design and manage efficient databases with expertise in MongoDB. Skilled in schema design and query optimization to deliver reliable and scalable data solutions.'
+    },
+    {
+        image: security_logo,
+        title: 'Authentication & Authorization',
+        description:
+            'I implement secure authentication systems using JWT. Experienced in login flows and role-based access control (RBAC) to protect applications and manage user permissions.'
+    },
+    {
+        image: ecommerce_logo,
+        title: 'E-commerce & Business Solutions',
+        description:
+            'I develop e-commerce platforms and custom business applications, combining practical functionality with user-friendly design to improve business operations and customer experiences.'
+    },
+    {
+        image: real_time_app,
+        title: 'Real-time Applications',
+        description:
+            'I build real-time applications using WebSockets, Socket.io, and the MERN stack, enabling instant communication, live updates, and seamless user interactions.'
+    },
+    {
+        image: responsive_design,
+        title: 'Responsive Frontend Development',
+        description:
+            'I create modern, responsive, and interactive user interfaces using React.js, HTML, CSS, and JavaScript, focusing on performance, usability, and consistent design.'
+    }
+];
+
 const Services = () => {
     return (
-        <div className="services-section" id='services'>
-        <h2 className='section-heading'> Services I Offer</h2>
-        <p className='service-general-description'>Comprehensive web development services — from responsive UI to secure APIs.</p>
-       
-           <div className='services-container'>
+        <section className="services-section" id="services">
 
-             <div className='web-devlopement-box box'>
-                
-                <img src={web_logo} className='web-development-logo' alt="web "  />
-                <div className='heading_container'><h4>Web Development</h4></div>
-                <p>Skilled Web Developer specializing in fast, responsive, user-friendly websites. Experienced in SPAs and e-commerce, leveraging clean code and modern frameworks including HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MongoDB.</p>
+            <div className="services-header">
+                <span className="services-subtitle">WHAT I CAN DO</span>
 
-             </div>
-            
-            <div className='ui/ux-devlopement-box box'>
-           
-                <img src={ui_ux} className='ui-ux-logo' alt="ui/ux" />
-                <div className='heading_container'><h4>UI/UX Design</h4></div>
-                <p>I design modern, user-focused interfaces balancing aesthetics and functionality. Skilled in creating intuitive, visually appealing, and scalable digital experiences that guide users seamlessly while ensuring practicality and ease of development.</p>
-            </div>
-            <div className='ui/ux-devlopement-box box'>
-               
-                <img src={restful_api} className='ui-ux-logo' alt="ui/ux" />
-                <h4> RESTful API & Backend Development</h4>
-                <p>Specialize in building secure, scalable backends with Node.js and Express.js. Skilled in RESTful APIs, authentication, and integrations, delivering robust server-side solutions that ensure seamless communication and power modern applications.</p>
-            </div>
-            <div className='ui/ux-devlopement-box box'>
-                
-                <img src={data_design} className='ui-ux-logo' alt="ui/ux" />
-                 <div className='heading_container'><h4>Database Design & Management</h4></div>
-                <p>I design and manage efficient, scalable, and secure databases with expertise in MongoDB. Skilled in schema design and optimized queries, ensuring reliable, high-performance, and flexible data solutions for modern applications.</p>
-            </div>
-            <div className='ui/ux-devlopement-box box'>
-             
-                <img src={security_logo} className='ui-ux-logo' alt="ui/ux" />
-                 <div className='heading_container'><h4>Authentication & Authorization</h4></div>
-                <p>I implement secure, reliable authentication systems with expertise in JWT. Skilled in login flows and role-based access control (RBAC), ensuring seamless user experience while protecting applications and managing feature access.</p>
-            </div>
-            <div className='ui/ux-devlopement-box box'>
-                <img src={ecommerce_logo} className='ui-ux-logo' alt="ui/ux" />
-                <h4>E-commerce & Business Solutions</h4>
-                <p>I develop scalable e-commerce platforms and custom business applications. Skilled in combining functionality with seamless design to deliver user-friendly stores and enterprise dashboards that drive sales, efficiency, and customer satisfaction.</p>
-            </div>
-            <div className='ui/ux-devlopement-box box'>
-               
-                <img src={real_time_app} className='ui-ux-logo' alt="ui/ux" />
-                 <div className='heading_container'><h4>Real-time Applications</h4></div>
-                <p>I build real-time applications with WebSockets, Socket.io, and MERN stack. Skilled in delivering instant communication, live updates, and seamless interactions through chat platforms and dashboards, ensuring smooth performance under heavy traffic.</p>
-            </div>
-            <div className='ui/ux-devlopement-box box'>
-                <img src={responsive_design} className='ui-ux-logo' alt="ui/ux" />
-                <h4>Responsive Frontend Development</h4>
-                <p>I build modern, responsive, and interactive UIs with React.js, HTML, CSS, and JavaScript. Focused on performance, usability, and brand alignment, I create engaging, visually appealing, and highly functional frontends.</p>
-            </div>
-           
+                <h2 className="section-heading">
+                    Services I <span>Offer</span>
+                </h2>
 
-           </div>
-      
-        </div>
+                <p className="service-general-description">
+                    Comprehensive web development services — from responsive
+                    interfaces to secure and scalable backend solutions.
+                </p>
+            </div>
+
+            <div className="services-container">
+                {services.map((service, index) => (
+                    <article className="service-card" key={index}>
+
+                        <div className="service-image-wrapper">
+                            <img
+                                src={service.image}
+                                className="service-image"
+                                alt={service.title}
+                                loading="lazy"
+                            />
+                        </div>
+
+                        <div className="service-card-content">
+                            <span className="service-number">
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
+
+                            <h3>{service.title}</h3>
+
+                            <p>{service.description}</p>
+                        </div>
+
+                    </article>
+                ))}
+            </div>
+
+        </section>
     );
-    }
+};
 
 export default Services;

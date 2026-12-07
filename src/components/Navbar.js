@@ -1,52 +1,127 @@
 
-import { useState, useRef} from 'react';
+import { useState } from 'react';
 import '../Css/nav.css';
 
-
-
 const Navbar = () => {
-  const [visible, setVisible] = useState(false);
 
-  const toggleNavbar = () => {
-    setVisible(!visible);
-  };
+    const [visible, setVisible] = useState(false);
 
+    const toggleNavbar = () => {
+        setVisible(prev => !prev);
+    };
 
+    const closeNavbar = () => {
+        setVisible(false);
+    };
 
+    // Scroll to the selected section
+    
+const scrollToSection = (event, sectionId) => {
+  event.preventDefault();
 
-const links_container=useRef(null)
+  const section = document.getElementById(sectionId);
+  if (!section) return;
 
+  const navbar = document.getElementById('nav-container');
+  const navbarHeight = navbar?.getBoundingClientRect().height || 75;
+  const gap = 45;
 
+  const sectionTop = section.getBoundingClientRect().top + window.scrollY;
 
+  window.scrollTo({
+    top: sectionTop - navbarHeight - gap,
+    behavior: 'instant'
+  });
 
-
-  return (
-    <>
-      <nav id="nav-container">
-        <div className="div1">
-          <p id="portfolio-heading">Zahoor's portfolio</p>
-          <div id="humbarger"  onClick={toggleNavbar}>
-            <div className={`line1 ${visible ? 'toggle' : 'untoggle'} humb-lines`}></div>
-            <div className={`line2 ${visible ? 'toggle' : 'untoggle'} humb-lines`}></div>
-            <div className={`line3 ${visible ? 'toggle' : 'untoggle'} humb-lines`}></div>
-          </div>
-        </div>
-
-        <ul className={`links-container ${visible ? 'show' : ''}`} ref={links_container}>
-          <li className="links-lis"><a href="#image-container" onClick={toggleNavbar} className="links">About</a></li>
-          <li className="links-lis"><a href="#technologies" onClick={toggleNavbar} className="links">Technologies</a></li>
-          <li className="links-lis"><a href="#projects" onClick={toggleNavbar} className="links">Projects</a></li>
-          <li className="links-lis"><a href="#experience" onClick={toggleNavbar} className="links">Experience</a></li>
-          <li className="links-lis"><a href="#skills" onClick={toggleNavbar} className="links">Skills</a></li>
-          <li className="links-lis"><a href="#services" onClick={toggleNavbar} className="links">Services</a></li>
-          <li className="links-lis"><a href="#contacts" onClick={toggleNavbar} className="links">Contact</a></li>
-        </ul>
-      </nav>
-
-      {/* Spacer to push content when dropdown is open */}
-      <div className={`nav-spacer ${visible ? 'spacer-open' : ''}`}></div>
-    </>
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${window.location.search}#${sectionId}`
   );
+
+  closeNavbar();
+};
+
+
+    const navLinks = [
+        { name: 'About', href: '#image-container' },
+        { name: 'Technologies', href: '#technologies' },
+        { name: 'Projects', href: '#projects' },
+        { name: 'Experience', href: '#experience' },
+        { name: 'Skills', href: '#skills' },
+        { name: 'Certifications', href: '#certifications' },
+        { name: 'Services', href: '#services' },
+        { name: 'Contact', href: '#contacts' }
+    ];
+
+    return (
+        <>
+            <nav className="navbar" id="nav-container">
+
+                {/* Logo / Portfolio Name */}
+
+                <div className="navbar-brand">
+                    <a
+                        href="#image-container"
+                        onClick={(e) => scrollToSection(e, 'image-container')}
+                    >
+                        Zahoor's <span>Portfolio</span>
+                    </a>
+                </div>
+
+                {/* Hamburger Button */}
+
+                <button
+                    className={`hamburger ${visible ? 'active' : ''}`}
+                    onClick={toggleNavbar}
+                    aria-label={
+                        visible
+                            ? 'Close navigation menu'
+                            : 'Open navigation menu'
+                    }
+                    aria-expanded={visible}
+                    aria-controls="navbar-links"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                {/* Navigation Links */}
+
+                <ul
+                    id="navbar-links"
+                    className={`navbar-links ${visible ? 'show' : ''}`}
+                >
+
+                    {navLinks.map((link) => (
+
+                        <li key={link.name}>
+                            <a
+                                href={link.href}
+                                className="nav-link"
+                                onClick={(e) =>
+                                    scrollToSection(
+                                        e,
+                                        link.href.substring(1)
+                                    )
+                                }
+                            >
+                                {link.name}
+                            </a>
+                        </li>
+
+                    ))}
+
+                </ul>
+
+            </nav>
+
+            {/* Navbar Spacer */}
+
+            <div className="navbar-spacer"></div>
+        </>
+    );
 };
 
 export default Navbar;

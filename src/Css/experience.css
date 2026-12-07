@@ -1,122 +1,167 @@
-/* --- Experience Section Base --- */
+
+
+/* Main Experience Section */
+
 .experience-section {
-    color: rgb(255, 255, 255);
     width: 100%;
     display: flex;
-    flex-direction: row;
     justify-content: center;
-    scroll-margin-top: 7vw;
+    padding: 45px 0;
+    color: white;
+    scroll-margin-top: 90px;
 }
 
-.experience-container {
-    border: 1px solid rgb(141, 140, 140);
+.experience-wrapper {
     width: 80%;
+    max-width: 1200px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    background-color: rgb(2, 38, 39);
-    padding-bottom: 2vw;
-    border-radius: 20px;
+    gap: 25px;
+}
+
+/* Section Heading */
+
+.experience-header {
+    text-align: center;
+    margin-bottom: 5px;
 }
 
 .experience-heading {
-    font-size: 2vw;
-    width: fit-content;
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.experience-subheading {
+    color: #b5c7cc;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Experience List */
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Individual Experience Card */
+
+.experience-card {
+    background: linear-gradient(
+        135deg,
+        rgb(2, 38, 39),
+        rgb(3, 48, 51)
+    );
+
+    border: 1px solid rgba(180, 210, 210, 0.3);
+    border-radius: 18px;
+
+    padding: 30px 35px;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px);
+    border-color: #80cbc4;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Header */
+
+.experience-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.experience-position {
+    font-size: 22px;
+    font-weight: 500;
+    color: #d5ff4f;
+    margin: 0 0 8px;
+}
+
+.experience-company {
+    font-size: 17px;
     font-weight: 400;
+    color: #ffffff;
+    margin: 0;
 }
 
-.intern-software-developer-heading {
-    font-weight: 200;
-    margin-top: -0.5vw;
-    color: yellow;
+/* Internship / Job Badge */
+
+.experience-type {
+    background-color: rgba(213, 255, 79, 0.12);
+    color: #d5ff4f;
+
+    border: 1px solid rgba(213, 255, 79, 0.35);
+    border-radius: 20px;
+
+    padding: 6px 15px;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
-.company-name {
-    font-weight: 200;
-    margin-top: -1vw;
+/* Duration */
+
+.experience-duration {
+    color: #a9c4c8;
+    font-size: 14px;
+    margin-top: 12px;
 }
 
-.expreience-time {
-    color: white;
+/* Responsibilities */
+
+.experience-responsibilities {
+    margin-top: 25px;
+    padding-left: 22px;
 }
 
-li {
-    font-size: 0.9vw;
+.experience-responsibilities li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e0eeee;
+    padding-left: 5px;
+    margin-bottom: 13px;
+}
+
+.experience-responsibilities li::marker {
+    color: #d5ff4f;
 }
 
 
-/* --- Large Desktop (min-width: 1441px) --- */
-@media screen and (min-width: 1441px) {
-    .intern-software-developer-heading {
-        font-size: 1.3vw;
-    }
 
-    .company-name {
-        font-size: 1.3vw;
-    }
-}
-
-
-/* --- Tablet (max-width: 768px) --- */
+/* Tablet */
 @media screen and (max-width: 768px) {
-    .experience-section {
-        scroll-margin-top: 20vw;
-    }
-
-    li {
-        font-size: 2vw;
-    }
-
-    .experience-container {
-        width: 80%;
-    }
-
-    .intern-software-developer-heading {
-        font-size: 3vw;
+    .experience-wrapper {
+        width: 88%;
     }
 
     .experience-heading {
-        font-size: 3vw;
-    }
-
-    .company-name {
-        font-size: 2.5vw;
-    }
-
-    .expreience-time {
-        font-size: 2vw;
+        font-size: 28px;
     }
 }
 
-/* --- Mobile (max-width: 480px) --- */
+/* Mobile */
 @media screen and (max-width: 480px) {
-    .experience-section {
-        scroll-margin-top: 25vw;
-        margin-top: 15vw;
+    .experience-wrapper {
+        width: 92%;
     }
 
-    li {
-        font-size: 2.5vw;
+    .experience-card-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .experience-container {
-        width: 90%;
-    }
-
-    .intern-software-developer-heading {
-        font-size: 3vw;
-    }
-
-    .experience-heading {
-        font-size: 4vw;
-    }
-
-    .company-name {
-        font-size: 2.5vw;
-    }
-
-    .expreience-time {
-        font-size: 2.5vw;
+    .experience-position {
+        font-size: 18px;
     }
 }
-

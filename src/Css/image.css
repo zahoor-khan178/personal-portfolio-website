@@ -1,298 +1,540 @@
-/* --- Global / Base Styles --- */
-#image-container {
-  width: 100%;
-  z-index: 2;
-  scroll-margin-top: 15vw;
+
+
+/* GLOBAL SCROLL SETTINGS */
+
+:root {
+    --navbar-height: 75px;
+
+    --primary-accent: #d5ff4f;
+    --secondary-accent: #00e1ff;
+
+    --card-background: rgb(2, 38, 39);
 }
 
-#photo:hover {
-  box-shadow: 0 0 70px 2px rgb(1, 97, 135);
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
 }
+
+* {
+    box-sizing: border-box;
+}
+
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 45px 0 35px;
+
+    scroll-margin-top: calc(var(--navbar-height) + var(--anchor-gap));
+}
+
+
+/* =========================================
+   MAIN PROFILE CONTAINER
+========================================= */
+
+#image-container {
+    width: 82%;
+    max-width: 1150px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: clamp(30px, 4vw, 55px);
+
+    padding: clamp(35px, 4vw, 55px) clamp(30px, 5vw, 65px);
+
+    background: linear-gradient(
+        135deg,
+        rgb(2, 38, 39),
+        rgb(3, 61, 55),
+        rgb(3, 48, 51)
+    );
+
+    border: 1px solid rgba(180, 210, 210, 0.3);
+    border-radius: 25px;
+
+    position: relative;
+    overflow: hidden;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+
+    /* Important: anchor target for About navigation */
+    scroll-margin-top: calc(var(--navbar-height) + var(--anchor-gap));
+
+    transition: box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+
+/* =========================================
+   BACKGROUND DECORATIONS
+========================================= */
+
+#image-container::before {
+    content: '';
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    top: -170px;
+    right: -100px;
+
+    background: rgba(213, 255, 79, 0.08);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+#image-container::after {
+    content: '';
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    bottom: -170px;
+    left: -100px;
+
+    background: rgba(0, 225, 255, 0.06);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   PROFILE IMAGE
+========================================= */
+
+.profile-image-wrapper {
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(170px, 19vw, 250px);
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+
+    padding: 7px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary-accent),
+        var(--secondary-accent),
+        #80cbc4
+    );
+
+    box-shadow: 0 0 35px rgba(0, 225, 255, 0.2);
+
+    position: relative;
+    z-index: 1;
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.profile-image-wrapper:hover {
+    transform: scale(1.04);
+
+    box-shadow: 0 0 45px rgba(0, 225, 255, 0.4);
+}
+
+#photo {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 5px solid rgb(2, 38, 39);
+}
+
+
+/* =========================================
+   PROFILE DESCRIPTION
+========================================= */
 
 #image-heading-description {
-  color: white;
+    flex: 1;
+    min-width: 0;
+
+    color: white;
+
+    position: relative;
+    z-index: 1;
 }
 
+#image-greeting {
+    color: var(--primary-accent);
+
+    font-size: 16px;
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    margin: 0 0 8px;
+}
+
+#image-heading {
+    font-size: clamp(30px, 3.2vw, 46px);
+
+    font-weight: 650;
+
+    letter-spacing: 0.5px;
+
+    margin: 0 0 8px;
+
+    color: white;
+}
+
+#soft-engineer-span {
+    display: block;
+
+    color: var(--secondary-accent);
+
+    font-size: clamp(20px, 2vw, 27px);
+
+    font-weight: 400;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   DECORATIVE DIVIDER
+========================================= */
+
+.hero-divider {
+    width: 75px;
+    height: 3px;
+
+    background: var(--primary-accent);
+
+    border-radius: 10px;
+
+    margin: 20px 0;
+}
+
+
+/* =========================================
+   PROFILE INTRODUCTION
+========================================= */
+
+#image-description {
+    color: #d3e2e2;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    font-weight: 300;
+
+    margin: 0;
+
+    text-align: justify;
+}
+
+.mern-span {
+    color: var(--secondary-accent);
+    font-weight: 500;
+}
+
+.mern {
+    color: var(--primary-accent);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
 .download-cv-container {
-  color: white;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    margin-top: 30px;
 }
 
 .download-cv {
-  background-color: rgb(0, 132, 184);
-  color: rgb(255, 255, 255);
-}
-
-.download-cv:hover {
-  background-color: rgb(6, 130, 172);
-}
-
-#hire-me {
-  text-decoration: none;
-  width: 6vw;
-  color: white;
-  text-align: center;
-  background-color: green;
-}
-
-#hire-me:hover {
-  background-color: rgb(3, 3, 199);
-}
-
-/* --- Mobile (0px to 480px) --- */
-@media screen and (max-width: 480px) and (min-width: 0px) {
-  #image-container {
-    height: fit-content;
-    margin-top: 0vh;
-    border-radius: 10px;
-    text-align: center;
-    padding-bottom: 5vh;
-    width: 100%;
-  }
-
-  #image-heading-description {
-    font-size: 3.3vw;
-    margin-top: 0vh;
-    text-align: center;
-  }
-
-  #image-heading {
-    font-size: 7vw;
-    margin-top: 1vw;
-  }
-
-  #image-description {
-    justify-content: center;
-    padding: 0 1vw;
-    margin-top: 1vh;
-    line-height: 3.7vw;
-    font-size: 3vw;
-  }
-
-  #soft-engineer-span {
-    display: block;
-    margin-top: -5vw;
-    font-size: 4.5vw;
-    color: rgb(3, 223, 252);
-  }
-
-  .mern-span {
-    color: rgb(0, 225, 255);
-    font-size: 3vw;
-  }
-
-  .mern {
-    font-size: 3vw;
-    color: rgb(205, 66, 205);
-    font-weight: 500;
-  }
-
-  #photo {
-    width: 38vw;
-    height: 38vw;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-top: 40px;
-    border: 2px solid white;
-  }
-
-  .download-cv-container {
-    width: 90%;
-    height: fit-content;
-    margin-top: -7vw;
-    gap: 7vw;
-  }
-
-  .download-cv-container > a > img {
-    width: 10vw;
-    height: 10vw;
-    object-fit: cover;
-  }
-
-  .download-cv {
-    padding: 3vw 5vw;
-    border-radius: 20px;
-    font-size: 4vw;
-    border: none;
-  }
-
-  #hire-me {
-    width: 18vw;
-  }
-}
-
-/* --- Tablet (481px to 768px) --- */
-@media screen and (max-width: 768px) and (min-width: 481px) {
-  #image-container {
-    height: fit-content;
-    margin-top: 8vw;
-    border-radius: 10px;
-    text-align: center;
-    padding-bottom: 5vh;
-    width: 100%;
-  }
-
-  #photo {
-    width: 35vw;
-    height: 35vw;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-top: 40px;
-    border: 2px solid white;
-  }
-
-  #image-heading-description {
-    margin-top: 0vh;
-    text-align: center;
-  }
-
-  #image-heading {
-    font-size: 6vw;
-    margin-top: 1vw;
-  }
-
-  #image-description {
-    font-size: 3.3vw;
-    justify-content: center;
-    padding: 0 1vw;
-    margin-top: 1vh;
-    line-height: 4.2vw;
-  }
-
-  #soft-engineer-span {
-    display: block;
-    margin-top: -5vw;
-    font-size: 4.5vw;
-    color: rgb(3, 223, 252);
-  }
-
-  .mern-span {
-    color: rgb(0, 225, 255);
-    font-size: 3.3vw;
-  }
-
-  .mern {
-    font-size: 3.3vw;
-    color: rgb(205, 66, 205);
-    font-weight: 500;
-  }
-
-  .download-cv-container {
-    width: 90%;
-    height: fit-content;
-    margin-top: -5vw;
-    gap: 7vw;
-  }
-
-  .download-cv-container > a > img {
-    width: 10vw;
-    height: 10vw;
-    object-fit: cover;
-  }
-
-  .download-cv {
-    padding: 3vw 5vw;
-    border-radius: 30px;
-    font-size: 4vw;
-    border: none;
-  }
-
-  #hire-me {
-    width: 18vw;
-  }
-}
-
-
-
-/* --- Large Desktop (1441px+) --- */
-@media screen and (min-width: 768px) {
-  #image-container {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-around;
+    display: inline-flex;
     align-items: center;
-    height: fit-content;
-    margin-top: 10vw;
-    border-radius: 10px;
-    padding: 0vh 3vw;
-    border: 0.1vw solid rgb(143, 142, 142);
-    width: 70%;
-    box-sizing: border-box;
-    background-color: rgb(3, 61, 44);
-  }
+    justify-content: center;
 
-  #image-heading-description {
-    text-align: left;
-    width: 50%;
-    margin-bottom: 6vw;
-  }
+    gap: 9px;
 
-  #photo {
-    width: 15vw;
-    height: 15vw;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 1vw;
-    border: 2px solid white;
-  }
+    padding: 12px 22px;
 
-  #image-heading {
-    font-size: 2.5vw;
-    margin-bottom: 1vh;
-    font-weight: 500;
-  }
+    border-radius: 8px;
 
-  #image-description {
-    line-height: 1.5vw;
-    font-size: 0.9vw;
-    text-align: justify;
-    margin-top: 0.5vw;
-  }
+    font-size: 14px;
+    font-weight: 600;
 
-  #soft-engineer-span {
-    font-size: 1.7vw;
-    font-weight: 200;
-    color: rgb(3, 223, 252);
-  }
+    text-decoration: none;
 
-  .mern-span {
-    color: rgb(3, 206, 232);
-  }
+    cursor: pointer;
 
-  .mern {
-    color: rgb(205, 66, 205);
-    font-weight: 500;
-  }
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
 
-  .download-cv-container {
-    width: fit-content;
-    height: fit-content;
-    margin-top: -6vw;
-    margin-right: 35%;
-    gap: 2vw;
-    z-index: 2;
-  }
 
-  .download-cv-container > a > img {
-    width: 2.8vw;
-    height: 2.8vw;
-    object-fit: cover;
-  }
+/* Download CV Button */
 
-  .download-cv {
-    padding: 0.8vw 1vw;
-    border-radius: 10px;
-    font-size: 1.1vw;
-    color: rgb(41, 237, 172);
-    border: 1.5px solid rgb(4, 189, 4);
-    background-color: rgb(0, 0, 0);
-  }
+.cv-primary {
+    color: #102d2c;
 
-  .download-cv:hover {
+    background: var(--primary-accent);
+
+    border: 1px solid var(--primary-accent);
+}
+
+.cv-primary:hover {
+    background: transparent;
+
+    color: var(--primary-accent);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 20px rgba(213, 255, 79, 0.15);
+}
+
+
+/* Hire Me Button */
+
+.cv-secondary {
     color: white;
-    border: 1px solid white;
-  }
+
+    background: transparent;
+
+    border: 1px solid #80cbc4;
+}
+
+.cv-secondary:hover {
+    background: #80cbc4;
+
+    color: #022627;
+
+    transform: translateY(-3px);
+}
+
+
+/* Keyboard Focus */
+
+.download-cv:focus-visible {
+    outline: 2px solid var(--secondary-accent);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   TABLET AND SMALL LAPTOP
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    :root {
+        --navbar-height: 68px;
+    }
+
+    .hero-section {
+        padding: 40px 0 30px;
+    }
+
+    #image-container {
+        width: 88%;
+
+        gap: 30px;
+
+        padding: 40px 35px;
+    }
+
+    .profile-image-wrapper {
+        width: 190px;
+    }
+
+    #image-heading {
+        font-size: 32px;
+    }
+
+    #soft-engineer-span {
+        font-size: 21px;
+    }
+
+    #image-description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .download-cv {
+        font-size: 13px;
+        padding: 11px 17px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .hero-section {
+        padding: 30px 0;
+    }
+
+    #image-container {
+        width: 91%;
+
+        flex-direction: column;
+
+        justify-content: center;
+        text-align: center;
+
+        gap: 20px;
+
+        padding: 30px 22px;
+
+        border-radius: 18px;
+    }
+
+    .profile-image-wrapper {
+        width: 155px;
+    }
+
+    #image-heading-description {
+        width: 100%;
+    }
+
+    #image-greeting {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    #image-heading {
+        font-size: 29px;
+    }
+
+    #soft-engineer-span {
+        font-size: 19px;
+    }
+
+    .hero-divider {
+        margin: 16px auto;
+        width: 60px;
+    }
+
+    #image-description {
+        font-size: 13px;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    .download-cv-container {
+        justify-content: center;
+        gap: 12px;
+        margin-top: 23px;
+    }
+
+    .download-cv {
+        padding: 11px 17px;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    :root {
+        --navbar-height: 62px;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+    #image-container {
+        padding: 25px 16px;
+    }
+
+    .profile-image-wrapper {
+        width: 130px;
+    }
+
+    #image-heading {
+        font-size: 25px;
+    }
+
+    #soft-engineer-span {
+        font-size: 17px;
+    }
+
+    #image-description {
+        font-size: 12px;
+    }
+
+    .download-cv-container {
+        gap: 8px;
+    }
+
+    .download-cv {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

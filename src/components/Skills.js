@@ -1,163 +1,175 @@
 
 import '../Css/skills.css';
 
+const skillsData = [
+    {
+        category: 'Programming Languages',
+        skills: [
+            {
+                name: 'C++',
+                description: 'Strong foundation in C++ with knowledge of object-oriented programming, data structures, and algorithms. Experienced in using STL, writing efficient code, and applying logical problem-solving techniques.'
+            },
+            {
+                name: 'JavaScript',
+                description: 'Proficient in JavaScript, including ES6+ features, DOM manipulation, event handling, promises, async/await, and asynchronous programming. Experienced in developing dynamic and interactive web applications.'
+            }
+        ]
+    },
+    {
+        category: 'Frontend Technologies',
+        skills: [
+            {
+                name: 'HTML',
+                description: 'Experienced in creating semantic, structured, and accessible web pages using HTML5. Familiar with forms, multimedia elements, semantic tags, and SEO-friendly markup.'
+            },
+            {
+                name: 'CSS',
+                description: 'Skilled in designing responsive and visually appealing interfaces using CSS3. Experienced with Flexbox, Grid, animations, transitions, media queries, and reusable styling.'
+            },
+            {
+                name: 'Bootstrap',
+                description: 'Experienced in developing responsive, mobile-first interfaces using Bootstrap. Familiar with its grid system, utility classes, components, and customization.'
+            },
+            {
+                name: 'React.js',
+                description: 'Skilled in building dynamic and reusable user interfaces using React.js. Experienced with functional components, hooks, props, state management, React Router, and API integration.'
+            }
+        ]
+    },
+    {
+        category: 'Backend Technologies',
+        skills: [
+            {
+                name: 'Node.js',
+                description: 'Experienced in developing server-side applications using Node.js. Familiar with asynchronous programming, RESTful API development, authentication, middleware, and database integration.'
+            },
+            {
+                name: 'Express.js',
+                description: 'Skilled in building backend applications and RESTful APIs using Express.js. Experienced with routing, middleware, request handling, authentication, error handling, and CRUD operations.'
+            }
+        ]
+    },
+    {
+        category: 'Databases',
+        skills: [
+            {
+                name: 'MongoDB',
+                description: 'Experienced in working with MongoDB, including NoSQL database management, schema design, CRUD operations, Mongoose, and integrating databases with Node.js and Express.js applications.'
+            },
+            {
+                name: 'SQL',
+                description: 'Knowledge of relational databases and SQL queries, including joins, subqueries, aggregate functions, normalization, and database management using Microsoft SQL Server.'
+            },
+            {
+                name: 'RDBMS',
+                description: 'Understanding of relational database concepts, including database normalization, relationships, primary and foreign keys, constraints, transactions, and data integrity.'
+            }
+        ]
+    },
+    {
+        category: 'Development Tools',
+        skills: [
+            {
+                name: 'Git',
+                description: 'Experienced in version control using Git, including repository management, branching, merging, commits, and resolving merge conflicts.'
+            },
+            {
+                name: 'GitHub',
+                description: 'Experienced in hosting and managing code repositories on GitHub. Familiar with repository management, commits, pull requests, and collaborative development workflows.'
+            },
+            {
+                name: 'Postman',
+                description: 'Experienced in testing and debugging RESTful APIs using Postman. Familiar with sending HTTP requests, handling responses, testing API endpoints, and validating backend functionality.'
+            }
+        ]
+    },
+    {
+        category: 'Methodologies & Design Patterns',
+        skills: [
+            {
+                name: 'Agile Methodology',
+                description: 'Understanding of Agile development principles, iterative development, sprint planning, collaboration, and delivering software through continuous improvements.'
+            },
+            {
+                name: 'MVC Pattern',
+                description: 'Understanding of Model-View-Controller architecture and separation of application concerns to build structured, maintainable, and reusable applications.'
+            }
+        ]
+    },
+    {
+        category: 'Programming Concepts',
+        skills: [
+            {
+                name: 'Object-Oriented Programming',
+                description: 'Strong understanding of OOP principles, including encapsulation, inheritance, polymorphism, and abstraction. Experienced in applying these concepts to create modular and maintainable software.'
+            },
+            {
+                name: 'Data Structures & Algorithms',
+                description: 'Knowledge of arrays, linked lists, stacks, queues, trees, graphs, and hashing. Experienced in problem-solving using recursion, searching, sorting, and algorithmic optimization.'
+            }
+        ]
+    }
+];
 
-const Skils = () => {
+const Skills = () => {
     return (
-        <div className="skills-section" id="skills">
-            <h1 className="skills-heading">Skills</h1>
+        <section className="skills-section" id="skills">
+
+            <div className="skills-header">
+                <h1 className="skills-heading">Skills</h1>
+
+                <p className="skills-subheading">
+                    Technologies, tools, and programming concepts
+                    I use to build modern web applications.
+                </p>
+            </div>
+
             <div className="skills-container">
-                <div className='front-end-section technologies-section'>
-                    <h3 className='front-end-technologies-heading'>Programming Languages</h3>
-                    <div className='html-container front-end-subsections'>
-                        <h4>C++</h4>
-                        <p> Strong C++ foundation with expertise in OOP, data structures, and algorithms. Skilled in efficient coding using STL, honed through academics and challenges, emphasizing logical thinking and clean practices.</p>
-                    </div>
-                    <div className='css-container front-end-subsections'>
 
-                        <h4>JavaScrapt</h4>
-                        <p>Proficient in JavaScript for building dynamic, responsive web apps. Skilled in ES6+, DOM, events, and async programming. Experienced in clean, modular code to optimize performance and user experience.</p>
-                    </div>
+                {skillsData.map((category, index) => (
+                    <article
+                        className="technology-card"
+                        key={category.category}
+                    >
 
+                        <div className="technology-card-header">
+                            <span className="category-number">
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
 
-                </div>
-
-
-
-
-                <div className='front-end-section technologies-section'>
-                    <h3 className='front-end-technologies-heading'>Front-End Technologies</h3>
-                    <div className='html-container front-end-subsections'>
-                        <h4>HTML</h4>
-                        <p> Proficient in creating clean, semantic, and accessible HTML for responsive, SEO-friendly apps. Skilled in HTML5 features forms, multimedia, canvas, semantic tags to improve usability, maintainability, and performance.</p>
-                    </div>
-                    <div className='css-container front-end-subsections'>
-
-                        <h4>CSS</h4>
-                        <p> Expert in designing responsive, user-friendly interfaces with CSS3. Skilled in Flexbox, Grid, animations, and transitions, creating dynamic layouts with reusable styles focused on performance, accessibility, and cross-browser compatibility.</p>
-                    </div>
-                    <div className='bootstrape-container front-end-subsections'>
-
-                        <h4>BOOTSTRAP</h4>
-                        <p> Proficient in using Bootstrap to build responsive, mobile-first web interfaces quickly and efficiently. Skilled in customizing Bootstrap components, utilities, and grid systems to create unique, modern designs while ensuring consistency, accessibility, and cross-browser compatibility.</p>
-                    </div>
-
-                    <div className='react-container front-end-subsections'>
-
-                        <h4>REACT.JS</h4>
-                        <p> Skilled in building dynamic, scalable UIs with React.js. Experienced in hooks, state management, and component architecture, creating reusable, efficient solutions while integrating APIs, optimizing performance, and ensuring responsive, accessible apps.</p>
-                    </div>
-
-                    </div>
-
-
-
-                    <div className='front-end-section technologies-section'>
-                        <h3 className='front-end-technologies-heading'>Back-End Technologies</h3>
-                        <div className='html-container front-end-subsections'>
-                            <h4>Node.js</h4>
-                            <p> Proficient in building scalable, high-performance backends with Node.js. Skilled in RESTful APIs, async operations, and MongoDB integration, with experience in authentication, middleware, and modular architectures for secure, maintainable solutions.</p>
-                        </div>
-                        <div className='css-container front-end-subsections'>
-
-                            <h4>Express.js</h4>
-                            <p>Proficient in Express.js for building fast, scalable backends. Skilled in RESTful APIs, middleware, routing, and database integration, with experience in authentication, error handling, and performance optimization for reliable server-side solutions.</p>
+                            <h3 className="technology-heading">
+                                {category.category}
+                            </h3>
                         </div>
 
+                        <div className="skills-list">
 
-                    </div>
+                            {category.skills.map((skill) => (
+                                <div
+                                    className="skill-item"
+                                    key={skill.name}
+                                >
 
+                                    <h4 className="skill-name">
+                                        {skill.name}
+                                    </h4>
 
+                                    <p className="skill-description">
+                                        {skill.description}
+                                    </p>
 
-                    <div className='front-end-section technologies-section'>
-                        <h3 className='front-end-technologies-heading'>Databases</h3>
-                        <div className='html-container front-end-subsections'>
-                            <h4>MongoDB</h4>
-                            <p>Proficient in MongoDB for designing and managing NoSQL databases. Skilled in schema design, indexing, and aggregation, with experience integrating Node.js/Express apps to ensure seamless data flow, scalability, and high availability.</p>
-                        </div>
-                        <div className='css-container front-end-subsections'>
+                                </div>
+                            ))}
 
-                            <h4>SQL</h4>
-                            <p>Proficient in SQL for designing and managing relational databases. Skilled in complex queries, joins, subqueries, and stored procedures, with experience in normalization, indexing, performance tuning, and working with Microsoft SQL Server.</p>
-                        </div>
-
-
-                        <div className='css-container front-end-subsections'>
-
-                            <h4>RDBMS</h4>
-                            <p>Proficient in designing and managing RDBMS with strong SQL expertise. Skilled in normalization, indexing, schema design, complex queries, stored procedures, and transactions, ensuring efficiency, integrity, ACID compliance, and reliable database operations.</p>
                         </div>
 
-
-                    </div>
-
-
-
-
-                    <div className='front-end-section technologies-section'>
-                        <h3 className='front-end-technologies-heading'>Tools</h3>
-                        <div className='html-container front-end-subsections'>
-                            <h4>Git</h4>
-                            <p>Proficient in using Git for version control, including branching, merging, and resolving conflicts. Skilled in managing code history, maintaining clean commits, and collaborating effectively in team environments using Git workflows</p>
-                        </div>
-                        <div className='css-container front-end-subsections'>
-
-                            <h4>GitHub</h4>
-                            <p>Experienced in leveraging GitHub for collaborative development, project hosting, and code reviews. Skilled in managing repositories, pull requests, and issue tracking while following best practices for open-source contribution and team collaboration</p>
-                        </div>
-
-
-                       
-
-                    </div>
-
-
-
-
-
-
-                    <div className='front-end-section technologies-section'>
-                        <h3 className='front-end-technologies-heading'>Methodologies and Patterns</h3>
-                        <div className='html-container front-end-subsections'>
-                            <h4>Agile Methodology</h4>
-                            <p>Strong understanding of Agile methodology with expertise in Scrum ceremonies, sprint planning, backlog management, and iterative development. Experienced in collaboration, adaptability, and delivering value-driven solutions in dynamic, fast-paced environments.</p>
-                        </div>
-                        <div className='css-container front-end-subsections'>
-
-                            <h4>MVC pattern</h4>
-                            <p>Proficient in applying the Model–View–Controller (MVC) architecture to design and structure scalable applications. Skilled at separating concerns between data, user interface, and business logic to improve maintainability and reusability of code.</p>
-                        </div>
-
-
-                       
-
-                    </div>
-
-
-
-                    <div className='front-end-section technologies-section'>
-                        <h3 className='front-end-technologies-heading'>Programing Concepts</h3>
-                        <div className='html-container front-end-subsections'>
-                            <h4>OOP</h4>
-                            <p>Proficient in applying OOP principles such as encapsulation, inheritance, polymorphism, and abstraction to design modular, reusable, and maintainable software solutions. Skilled in building scalable applications by leveraging design patterns and best practices to improve code quality and efficiency</p>
-                        </div>
-                        <div className='css-container front-end-subsections'>
-
-                            <h4>DSA</h4>
-                            <p>Strong command of Data Structures and Algorithms, including arrays, linked lists, stacks, queues, trees, graphs, and hashing. Experienced in solving complex problems with efficient algorithms, recursion, dynamic programming, and optimized coding.</p>
-                        </div>
-
-
-                       
-
-                    </div>
-
-
-                
+                    </article>
+                ))}
 
             </div>
-        </div>
-    );
-}
 
-export default Skils;
+        </section>
+    );
+};
+
+export default Skills;
