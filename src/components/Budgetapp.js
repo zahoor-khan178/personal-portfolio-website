@@ -1,87 +1,240 @@
 
-import '../Css/budget_tracker.css'
+import '../Css/budget_tracker.css';
 
 import budgetVideo from '../projects.videos/budget.mp4';
 
-
 const Budget_tracker_app = () => {
     return (
-        <div className='budget-tracker-app'>
-            <div className='budget-tracker-app-video-section'>
+        <div className="budget-tracker-app">
+            <div className="budget-tracker-app-video-section">
 
-                <video src={budgetVideo} className='budget_video' controls autoPlay  muted loop ></video>
-                <h1 className='budget-tracker-heading'>Budget Tracker Application</h1>
-                <p className='budget-tracker-description'>This is a full-stack Budget Tracker application developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
-It enables users to efficiently manage their personal finances by allowing them to add, view, and categorize both income and expense entries. The intuitive user interface provides a clear and organized overview of the user’s financial activity, helping them better understand their spending patterns and make informed financial decisions.<br></br><br></br>
+                <video
+                    src={budgetVideo}
+                    className="budget_video"
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                />
 
-The backend is powered by Node.js and Express.js, handling RESTful APIs and ensuring smooth communication with the MongoDB database, where all user and transaction data is securely stored. On the frontend, React.js provides a dynamic and responsive interface, offering real-time updates and an enhanced user experience.<br></br><br></br>
+                <h1 className="budget-tracker-heading">
+                    Budget Tracker Application
+                </h1>
 
-Security is a key focus in this project. JSON Web Tokens (JWT) are used for user authentication and authorization, ensuring that sensitive user data is protected and access to the application is properly controlled.<br></br><br></br>
+                <p className="budget-tracker-description">
+                    This is a full-stack Budget Tracker application developed
+                    using the MERN stack (MongoDB, Express.js, React.js, and
+                    Node.js).
 
-The application is fully responsive, meaning it adapts seamlessly to different screen sizes and devices, from desktops to smartphones. Custom CSS and media queries were implemented to enhance both usability and visual appeal across all platforms.<br></br><br></br>
+                    It enables users to efficiently manage their personal
+                    finances by allowing them to add, view, and categorize both
+                    income and expense entries. The intuitive user interface
+                    provides a clear and organized overview of financial
+                    activity, helping users better understand their spending
+                    patterns and make informed financial decisions.
 
-Overall, this budget tracker is a practical and user-friendly solution for anyone looking to stay on top of their financial health.
-This is a full-stack </p>
+                    <br /><br />
 
-                <div className='features-section'>
-                <h3 className='features-headin'>Features</h3>
-                  <li className='pages-heading'>Homw page:</li>
-                <ul className='pages-lis'>
+                    The backend is powered by Node.js and Express.js, handling
+                    RESTful APIs and ensuring smooth communication with the
+                    MongoDB database, where user and transaction data is stored.
+                    On the frontend, React.js provides a dynamic and responsive
+                    interface, offering real-time updates and an enhanced user
+                    experience.
 
-                    <li>Displays total income, total expenses, and the current balance.</li>
-                    <li>Visualizes these details using a bar graph for easy understanding.</li>
-                </ul>
-                <li className='pages-heading'>Add Transaction Page:</li>
-                <ul className='pages-lis'>
+                    <br /><br />
 
-                    <li>A user-friendly form to add new transactions.</li>
-                    <li>Input fields for transaction title, amount, category, and transaction type (income or expense).</li>
-                </ul>
-                <li className='pages-heading'>View Transactions Page:</li>
-                <ul className='pages-lis'>
+                    Security is a key focus in this project. JSON Web Tokens
+                    (JWT) are used for user authentication and authorization,
+                    ensuring that sensitive user data is protected and access
+                    to the application is properly controlled.
 
-                    <li>Displays a detailed list of all recorded transactions.</li>
-                    <li>Each record shows the title, amount, category, type, and date of the transaction.</li>
-                </ul>
+                    <br /><br />
+
+                    The application is fully responsive, meaning it adapts
+                    seamlessly to different screen sizes and devices, from
+                    desktops to smartphones. Custom CSS and media queries
+                    enhance both usability and visual appeal across all
+                    platforms.
+
+                    <br /><br />
+
+                    Overall, this Budget Tracker is a practical and
+                    user-friendly solution for managing personal finances.
+                </p>
+
+                {/* Features */}
+
+                <div className="features-section">
+
+                    <h3 className="features-heading">
+                        Features
+                    </h3>
+
+                    <div className="feature-item">
+
+                        <h4 className="pages-heading">
+                            Home Page
+                        </h4>
+
+                        <ul className="pages-list">
+                            <li>
+                                Displays total income, total expenses, and
+                                the current balance.
+                            </li>
+                            <li>
+                                Visualizes financial details using a bar graph
+                                for easy understanding.
+                            </li>
+                        </ul>
+
+                    </div>
+
+                    <div className="feature-item">
+
+                        <h4 className="pages-heading">
+                            Add Transaction Page
+                        </h4>
+
+                        <ul className="pages-list">
+                            <li>
+                                Provides a user-friendly form to add new
+                                transactions.
+                            </li>
+                            <li>
+                                Includes input fields for transaction title,
+                                amount, category, and transaction type
+                                (income or expense).
+                            </li>
+                        </ul>
+
+                    </div>
+
+                    <div className="feature-item">
+
+                        <h4 className="pages-heading">
+                            View Transactions Page
+                        </h4>
+
+                        <ul className="pages-list">
+                            <li>
+                                Displays a detailed list of all recorded
+                                transactions.
+                            </li>
+                            <li>
+                                Each record shows the title, amount, category,
+                                type, and date of the transaction.
+                            </li>
+                        </ul>
+
+                    </div>
+
                 </div>
 
-                <div className='technologes-section'>
+                {/* Technologies */}
 
-                    <h3 className='tecnologies-heading'>Technologies Used</h3>
+                <div className="technologes-section">
 
-                    <li className='front-end-heading '>Fornt End:</li>
-                    <li className='frontend-technologies react '>React.js</li>
-                    <li className='frontend-technologies '> HTML</li>
-                    <li className='frontend-technologies '>CSS</li>
-                    <li className='frontend-technologies '>Chart.js (for bar graph)</li>
+                    <h3 className="technologies-heading">
+                        Technologies Used
+                    </h3>
 
-                    <li className='front-end-heading '>Backend:</li>
-                    <li className='frontend-technologies react '>Node.js</li>
-                    <li className='frontend-technologies '> Express.js</li>
+                    <div className="technology-group">
 
+                        <h4 className="front-end-heading">
+                            Frontend
+                        </h4>
 
-    
-                    
+                        <div className="technology-list">
+                            <span className="frontend-technologies">
+                                React.js
+                            </span>
 
+                            <span className="frontend-technologies">
+                                HTML
+                            </span>
 
-                    <li className='front-end-heading '>Database:</li>
-                    <li className='frontend-technologies react '>MongoDB</li>
+                            <span className="frontend-technologies">
+                                CSS
+                            </span>
 
+                            <span className="frontend-technologies">
+                                Chart.js
+                            </span>
+                        </div>
 
-                      <li className='front-end-heading '>Github Link:</li>
-                    <a href='https://github.com/zahoor-khan178/Budget-Tracker-Application'  target="_blank"  rel="noopener noreferrer" className='github-link '>https://github.com/zahoor-khan178/Budget-Tracker-Application</a>
-                     
-                      <li className='front-end-heading '>Live Website Link:</li>
-                    <a href='https://budget-tracker-application-bb2h.vercel.app'  target="_blank"  rel="noopener noreferrer" className='github-link '>https://budget-tracker-application-bb2h.vercel.app</a>
-                    
+                    </div>
+
+                    <div className="technology-group">
+
+                        <h4 className="front-end-heading">
+                            Backend
+                        </h4>
+
+                        <div className="technology-list">
+                            <span className="frontend-technologies">
+                                Node.js
+                            </span>
+
+                            <span className="frontend-technologies">
+                                Express.js
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div className="technology-group">
+
+                        <h4 className="front-end-heading">
+                            Database
+                        </h4>
+
+                        <div className="technology-list">
+                            <span className="frontend-technologies">
+                                MongoDB
+                            </span>
+                        </div>
+
+                    </div>
+
+                    {/* Project Links */}
+
+                    <div className="project-links">
+
+                        <h4 className="front-end-heading">
+                            GitHub Repository
+                        </h4>
+
+                        <a
+                            href="https://github.com/zahoor-khan178/Budget-Tracker-Application"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="github-link"
+                        >
+                            View Source Code on GitHub ↗
+                        </a>
+
+                        <h4 className="front-end-heading">
+                            Live Website
+                        </h4>
+
+                        <a
+                            href="https://budget-tracker-application-bb2h.vercel.app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="github-link"
+                        >
+                            Visit Live Application ↗
+                        </a>
+
+                    </div>
+
                 </div>
-
 
             </div>
-
         </div>
     );
-}
-
+};
 
 export default Budget_tracker_app;

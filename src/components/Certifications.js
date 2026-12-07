@@ -1,6 +1,9 @@
 
-
 import '../Css/certifications.css';
+
+import javascriptCertificate from '../thumbnails/javascript-essentials-1.png';
+import honhaarCertificate from '../thumbnails/honhaar jawan prorgram.png';
+import decodelabsCertificate from '../thumbnails/DecodeLabs Internship.png';
 
 const certifications = [
     {
@@ -9,6 +12,9 @@ const certifications = [
         organization: 'Decode Labs',
         issueDate: 'June 2026',
         credentialId: 'ESD0526218',
+        image: decodelabsCertificate,
+        description:
+            'Gained practical experience in full-stack web development, working with frontend and backend technologies. Strengthened skills in building, integrating, and maintaining web applications.',
         verificationLink: 'https://www.decodelabs.tech/verification'
     },
 
@@ -18,19 +24,23 @@ const certifications = [
         organization: 'Cisco Networking Academy',
         issueDate: 'April 11, 2026',
         credentialId: null,
+        image: javascriptCertificate,
+        description:
+            'Demonstrated understanding of JavaScript fundamentals, including variables, data types, operators, functions, and control structures. Developed foundational programming and problem-solving skills.',
         verificationLink: 'https://www.credly.com/badges/23985714-1aef-4db0-90a7-406ecd99e39f'
     },
 
     {
         id: 3,
         title: 'Ecommerce with MERN Stack',
-        organization: 'Honhaar Jawan Program ',
-        issueDate: 'August 18, 2026 ',
+        organization: 'Honhaar Jawan Program',
+        issueDate: 'August 18, 2026',
         credentialId: null,
-        verificationLink: ': https://honhaarjawan.net/get-certificate?verificationId=HONHAAR-C368915552'
+        image: honhaarCertificate,
+        description:
+            'Acquired practical knowledge of developing e-commerce applications using MongoDB, Express.js, React.js, and Node.js. Explored frontend development, backend APIs, database integration, and full-stack application workflows.',
+        verificationLink: 'https://honhaarjawan.net/get-certificate?verificationId=HONHAAR-C368915552'
     }
-
-    // Add new certifications here
 ];
 
 const Certifications = () => {
@@ -39,7 +49,10 @@ const Certifications = () => {
 
             <div className="certifications-wrapper">
 
+                {/* Section Header */}
+
                 <div className="certifications-header">
+
                     <h1 className="certifications-heading">
                         Certifications
                     </h1>
@@ -47,7 +60,10 @@ const Certifications = () => {
                     <p className="certifications-subheading">
                         Professional certifications and achievements
                     </p>
+
                 </div>
+
+                {/* Certifications List */}
 
                 <div className="certifications-list">
 
@@ -55,51 +71,86 @@ const Certifications = () => {
 
                         <div className="certification-card" key={certification.id}>
 
-                            <div className="certification-card-header">
+                            {/* Left Content */}
 
-                                <div className="certification-title-group">
+                            <div className="certification-content">
 
-                                    <h2 className="certification-title">
-                                        {certification.title}
-                                    </h2>
+                                <div className="certification-card-header">
 
-                                    <h3 className="certification-organization">
-                                        {certification.organization}
-                                    </h3>
+                                    <div className="certification-title-group">
+
+                                        <h2 className="certification-title">
+                                            {certification.title}
+                                        </h2>
+
+                                        <h3 className="certification-organization">
+                                            {certification.organization}
+                                        </h3>
+
+                                    </div>
 
                                 </div>
 
-                                <span className="certification-badge">
-                                    Certified
-                                </span>
+                                {/* Certification Details */}
+
+                                <div className="certification-details">
+
+                                    <p>
+                                        <span>Issue Date:</span>
+                                        {certification.issueDate}
+                                    </p>
+
+                                    {certification.credentialId && (
+                                        <p>
+                                            <span>Credential ID:</span>
+                                            {certification.credentialId}
+                                        </p>
+                                    )}
+
+                                    <p className="certification-description">
+                                        {certification.description}
+                                    </p>
+
+                                </div>
+
+                                {/* Verification Link */}
+
+                                <a
+                                    href={certification.verificationLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="certification-link"
+                                >
+                                    <span>Verify Credential</span>
+                                    <span>↗</span>
+                                </a>
 
                             </div>
 
-                            <div className="certification-details">
+                            {/* Right Side: Image + Certified Badge */}
 
-                                <p>
-                                    <span>Issue Date:</span>
-                                    {certification.issueDate}
-                                </p>
+                            <div className="certification-visual">
 
-                                {certification.credentialId && (
-                                    <p>
-                                        <span>Credential ID:</span>
-                                        {certification.credentialId}
-                                    </p>
+                                {certification.image && (
+
+                                    <div className="certification-image-container">
+
+                                        <img
+                                            src={certification.image}
+                                            alt={`${certification.title} certificate`}
+                                            className="certification-image"
+                                            loading="lazy"
+                                        />
+
+                                    </div>
+
                                 )}
 
-                            </div>
+                                {/* <span className="certification-badge">
+                                    Certified
+                                </span> */}
 
-                            <a
-                                href={certification.verificationLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="certification-link"
-                            >
-                                <span>Verify Credential</span>
-                                <span>↗</span>
-                            </a>
+                            </div>
 
                         </div>
 

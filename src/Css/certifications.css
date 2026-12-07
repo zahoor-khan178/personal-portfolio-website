@@ -1,6 +1,7 @@
 
-
-/* Main Certifications Section */
+/* =========================================
+   MAIN CERTIFICATIONS SECTION
+========================================= */
 
 .certifications-section {
     width: 100%;
@@ -19,7 +20,10 @@
     gap: 25px;
 }
 
-/* Section Heading */
+
+/* =========================================
+   SECTION HEADING
+========================================= */
 
 .certifications-header {
     text-align: center;
@@ -38,7 +42,10 @@
     margin: 0;
 }
 
-/* Certifications List */
+
+/* =========================================
+   CERTIFICATIONS LIST
+========================================= */
 
 .certifications-list {
     display: flex;
@@ -46,9 +53,17 @@
     gap: 20px;
 }
 
-/* Individual Certification Card */
+
+/* =========================================
+   INDIVIDUAL CERTIFICATION CARD
+========================================= */
 
 .certification-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
     background: linear-gradient(
         135deg,
         rgb(2, 38, 39),
@@ -59,9 +74,10 @@
     border-radius: 18px;
     padding: 25px 30px;
 
-    transition: transform 0.3s ease,
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .certification-card:hover {
@@ -70,7 +86,20 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-/* Card Header */
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.certification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================
+   CARD HEADER
+========================================= */
 
 .certification-card-header {
     display: flex;
@@ -94,19 +123,56 @@
     margin: 0;
 }
 
-/* Certification Badge */
 
-.certification-badge {
-    background-color: rgba(213, 255, 79, 0.12);
-    color: #d5ff4f;
-    border: 1px solid rgba(213, 255, 79, 0.35);
-    border-radius: 20px;
-    padding: 6px 15px;
-    font-size: 12px;
-    white-space: nowrap;
+/* =========================================
+   RIGHT SIDE: IMAGE + BADGE
+========================================= */
+
+.certification-visual {
+    flex: 0 0 35%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
 }
 
-/* Certification Details */
+/* Certificate Image */
+
+.certification-image-container {
+    flex: 1;
+    height: 200px;
+    max-width: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+.certification-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    transition: transform 0.3s ease;
+
+    box-shadow: none;
+}
+
+.certification-image-container:hover .certification-image {
+    transform: scale(1.04);
+}
+
+
+/* =========================================
+   CERTIFICATION DETAILS
+========================================= */
 
 .certification-details {
     margin-top: 18px;
@@ -116,8 +182,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+
     color: #c5d7d9;
     font-size: 14px;
+    line-height: 1.6;
+
     margin: 8px 0;
 }
 
@@ -126,7 +195,17 @@
     font-weight: 500;
 }
 
-/* Verification Link */
+.certification-details .certification-description {
+    display: block;
+    max-width: 650px;
+    margin-top: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   VERIFICATION LINK
+========================================= */
 
 .certification-link {
     display: inline-flex;
@@ -134,6 +213,7 @@
     gap: 8px;
 
     margin-top: 12px;
+
     color: #d5ff4f;
     font-size: 14px;
     text-decoration: none;
@@ -146,7 +226,10 @@
     text-decoration: underline;
 }
 
-/* Tablet */
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media screen and (max-width: 768px) {
 
@@ -159,6 +242,7 @@
     }
 
     .certification-card {
+        gap: 20px;
         padding: 22px;
     }
 
@@ -169,9 +253,22 @@
     .certification-organization {
         font-size: 15px;
     }
+
+    .certification-visual {
+        flex-basis: 32%;
+        gap: 8px;
+    }
+
+    .certification-image-container {
+        height: 170px;
+    }
+
 }
 
-/* Mobile */
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media screen and (max-width: 480px) {
 
@@ -197,6 +294,10 @@
     }
 
     .certification-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+
         padding: 20px;
         border-radius: 14px;
     }
@@ -214,15 +315,36 @@
         font-size: 14px;
     }
 
-    .certification-badge {
-        font-size: 11px;
+    .certification-details p {
+        font-size: 12px;
     }
 
-    .certification-details p {
+    .certification-details .certification-description {
         font-size: 12px;
     }
 
     .certification-link {
         font-size: 12px;
     }
+
+    /* Image and Badge */
+
+    .certification-visual {
+        flex: none;
+        width: 100%;
+
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .certification-image-container {
+        flex: 1;
+        height: 180px;
+        max-width: none;
+    }
+
+    .certification-badge {
+        font-size: 11px;
+    }
+
 }

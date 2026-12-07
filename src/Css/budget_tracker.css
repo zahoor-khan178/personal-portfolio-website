@@ -1,164 +1,373 @@
-/* --- Budget Tracker App Container --- */
+
+/* =========================================
+   GLOBAL PROJECT PAGE
+========================================= */
+
 .budget-tracker-app {
-    color: white;
-    height: fit-content;
     width: 100%;
-    padding: 0;
-    margin: 0;
+    min-height: 100vh;
+    padding: 50px 20px;
+
     display: flex;
-    flex-direction: row;
     justify-content: center;
-    background-color: rgb(2, 2, 35);
+
+    color: #e8edf5;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(0, 225, 255, 0.08),
+            transparent 35%
+        ),
+        rgb(2, 2, 25);
+
+    box-sizing: border-box;
     overflow-x: hidden;
 }
 
-/* --- Video & Content Section --- */
+/* =========================================
+   MAIN CONTENT CONTAINER
+========================================= */
+
 .budget-tracker-app-video-section {
-    background-color: rgb(3, 62, 3);
-    color: white;
-    width: 50%;
-    min-height: 100vh; 
+    width: 100%;
+    max-width: 1050px;
+    min-height: 100vh;
+
+    padding: 40px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 3vw;
+
+    background: linear-gradient(
+        145deg,
+        rgba(10, 35, 58, 0.96),
+        rgba(3, 18, 38, 0.98)
+    );
+
+    border: 1px solid rgba(0, 225, 255, 0.18);
+    border-radius: 20px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+
+    box-sizing: border-box;
 }
+
+/* =========================================
+   PROJECT VIDEO
+========================================= */
 
 .budget_video {
-    border: 4px solid rgb(8, 149, 237);
+    display: block;
+
     width: 100%;
+    max-height: 520px;
+
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+
+    background-color: #000;
+
+    border: 1px solid rgba(0, 225, 255, 0.5);
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
 }
 
+/* =========================================
+   PROJECT HEADING
+========================================= */
+
 .budget-tracker-heading {
-    border-bottom: 2px solid white;
-    text-align: center;
-    margin-top: 3vw;
-    padding-bottom: 1.2vw;
-    font-size: 1.5vw;
     width: 100%;
+
+    margin: 35px 0 20px;
+    padding-bottom: 15px;
+
+    color: #d5ff4f;
+
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 700;
+
+    text-align: center;
+
+    border-bottom: 1px solid rgba(213, 255, 79, 0.35);
 }
+
+/* =========================================
+   PROJECT DESCRIPTION
+========================================= */
 
 .budget-tracker-description {
     width: 100%;
-    font-size: 1vw;
+
+    margin: 0;
+
+    color: #c5d1df;
+
+    font-size: 16px;
+    line-height: 1.85;
+
     text-align: justify;
 }
 
-/* --- Features & Lists --- */
-.features-section {
-    width: 100%;
-    margin-top: 3vw;
+.budget-tracker-description strong {
+    color: #d5ff4f;
+    font-weight: 600;
 }
 
-.features-headin {
-    align-self: flex-start;
-    border-bottom: 1px solid rgb(255, 255, 255);
-    font-weight: 500;
-    font-size: 1.8vw;
+/* =========================================
+   FEATURES SECTION
+========================================= */
+
+.features-section {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.features-heading {
     width: fit-content;
+
+    margin: 0 0 25px;
+
+    color: #00e1ff;
+
+    font-size: 25px;
+    font-weight: 600;
+
+    border-bottom: 2px solid #00e1ff;
+    padding-bottom: 8px;
+}
+
+.feature-item {
+    width: 100%;
+    margin-bottom: 20px;
 }
 
 .pages-heading {
-    margin-top: 3vw;
-    margin-left: 3vw;
-    font-size: 1.5vw;
-    color: skyblue;
+    margin: 25px 0 10px 10px;
+
+    color: #d5ff4f;
+
+    font-size: 17px;
+    font-weight: 600;
 }
 
-.pages-lis {
-    margin-left: 5vw;
-    font-size: 1vw;
+.pages-list {
+    margin: 0 0 15px 25px;
+    padding-left: 15px;
+
+    color: #c5d1df;
+
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-/* --- Technologies Section --- */
+.pages-list li {
+    padding-left: 5px;
+    margin-bottom: 7px;
+}
+
+.pages-list li::marker {
+    color: #00e1ff;
+}
+
+/* =========================================
+   TECHNOLOGIES SECTION
+========================================= */
+
 .technologes-section {
     width: 100%;
-    margin-top: 3vw;
-    margin-left: 5vw;
+    margin-top: 40px;
 }
 
-.tecnologies-heading {
-    border-bottom: 1px solid white;
+.technologies-heading {
     width: fit-content;
-    font-size: 1.5vw;
+
+    margin: 0 0 25px;
+
+    color: #00e1ff;
+
+    font-size: 25px;
+    font-weight: 600;
+
+    border-bottom: 2px solid #00e1ff;
+    padding-bottom: 8px;
+}
+
+.technology-group {
+    width: 100%;
+    margin-bottom: 20px;
 }
 
 .front-end-heading {
-    font-size: 1.5vw;
-    margin-top: 2vw;
-    color: skyblue;
+    margin: 25px 0 12px;
+
+    color: #d5ff4f;
+
+    font-size: 17px;
+    font-weight: 600;
 }
 
-.react {
-    margin-top: 4vw;
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .frontend-technologies {
-    font-size: 1vw;
-    margin-top: 0.5vw;
-    margin-left: 3vw;
+    display: inline-block;
+
+    margin: 0;
+    padding: 8px 15px;
+
+    color: #dce9f5;
+
+    background: rgba(0, 225, 255, 0.08);
+
+    border: 1px solid rgba(0, 225, 255, 0.25);
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+.frontend-technologies:hover {
+    color: #041421;
+
+    background: #00e1ff;
+
+    border-color: #00e1ff;
+
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   PROJECT LINKS
+========================================= */
+
+.project-links {
+    width: 100%;
+    margin-top: 25px;
 }
 
 .github-link {
-    color: white;
-    margin-left: 5vw;
-    font-size: 1vw;
+    display: inline-block;
+
+    max-width: 100%;
+    margin: 5px 0 10px;
+
+    color: #00e1ff;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
 }
 
-/* --- Mobile Styles (max-width: 480px) --- */
-@media screen and (max-width: 480px) {
+.github-link:hover {
+    color: #d5ff4f;
+    text-decoration: underline;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 768px) {
+
     .budget-tracker-app {
-        width: 100%;
-        flex-direction: column;
+        padding: 30px 15px;
     }
 
     .budget-tracker-app-video-section {
-        width: 100%;
-        padding: 0;
-        padding-bottom: 5vw;
-    }
-
-    .budget-tracker-heading {
-        font-size: 5vw;
-        margin-top: 6vw;
-        padding-bottom: 2vw;
-        width: 90%;
+        padding: 30px 25px;
     }
 
     .budget-tracker-description {
-        font-size: 3vw;
-        width: 95%;
+        font-size: 15px;
     }
 
-    .features-headin {
-        font-size: 5vw;
-        margin-left: 4vw;
+    .budget_video {
+        max-height: 400px;
     }
 
-    .pages-heading {
-        font-size: 4vw;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .budget-tracker-app {
+        padding: 15px 10px;
     }
 
-    .pages-lis {
-        font-size: 3vw;
+    .budget-tracker-app-video-section {
+        min-height: auto;
+
+        padding: 20px 15px;
+
+        border-radius: 14px;
     }
 
-    .tecnologies-heading {
-        font-size: 5vw;
+    .budget_video {
+        width: 100%;
+        max-height: 260px;
+
+        border-radius: 10px;
     }
 
+    .budget-tracker-heading {
+        margin-top: 25px;
+        margin-bottom: 15px;
+
+        font-size: 24px;
+    }
+
+    .budget-tracker-description {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .features-section,
+    .technologes-section {
+        margin-top: 30px;
+    }
+
+    .features-heading,
+    .technologies-heading {
+        font-size: 21px;
+    }
+
+    .pages-heading,
     .front-end-heading {
-        font-size: 4vw;
+        font-size: 15px;
+    }
+
+    .pages-list {
+        font-size: 14px;
+        margin-left: 12px;
+    }
+
+    .technology-list {
+        gap: 8px;
     }
 
     .frontend-technologies {
-        font-size: 3vw;
-        margin-top: 2vw;
-        margin-left: 6vw;
+        font-size: 13px;
+        padding: 7px 12px;
     }
 
     .github-link {
-        color: rgb(0, 191, 255);
-        font-size: 3vw;
+        font-size: 13px;
     }
+
 }
