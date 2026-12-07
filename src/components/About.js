@@ -13,6 +13,7 @@ import reactLogo from '../icons/react.svg';
 import nodeLogo from '../icons/node.js.png';
 import expressLogo from '../icons/express.js.png';
 import mongodbLogo from '../icons/mongodb.png';
+import postmanLogo from '../icons/postman.svg';
 
 const technologyCategories = [
     {
@@ -49,7 +50,8 @@ const technologyCategories = [
         title: 'Development Tools',
         technologies: [
             { name: 'Git', logo: gitLogo },
-            { name: 'GitHub', logo: githubLogo }
+            { name: 'GitHub', logo: githubLogo },
+            { name: 'Postman', logo: postmanLogo }
         ]
     }
 ];
