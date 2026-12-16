@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import '../Css/projects.css';
 
 // Project thumbnails
-import budgetTrackerApp from '../thumbnails/budget summary.png';
-import ecommerceApp from '../thumbnails/ecommerce app.png';
-import textUtils from '../thumbnails/textutils.png';
-import crudApp from '../thumbnails/Crud application.png';
+import budgetTrackerApp from '../thumbnails/Budget_Tracker_thumbnail.png';
+import ecommerceApp from '../thumbnails/Ecommerce_Dashboard_thumbnail.png';
+import textUtils from '../thumbnails/TextUtils_thumbnail.png';
+import crudApp from '../thumbnails/CRUD_App_thumbnail.png';
+import ShopIT from '../thumbnails/ShopIT_thumbnail.png';
 
 // Technology icons
 import reactLogo from '../icons/react.svg';
@@ -24,8 +25,18 @@ const mernStack = [
 
 // Project data
 const projects = [
-    {
+        {
         id: 1,
+        title: 'ShopIT: E-commerce Platform',
+        image: ShopIT,
+        alt: 'ShopIT e-commerce platform interface',
+        description:
+            'A full-stack MERN e-commerce platform and my final year project, with product management, advanced search, filtering, pagination, and an adaptive recommendation feature. Includes JWT authentication with role-based authorization, Stripe payment integration, Cloudinary image uploads, and an admin dashboard for managing the store.',
+        technologies: mernStack,
+        route: '/ShopIT'
+    },
+    {
+        id: 2,
         title: 'Budget Tracker App',
         image: budgetTrackerApp,
         alt: 'Budget Tracker application dashboard',
@@ -35,7 +46,7 @@ const projects = [
         route: '/budget'
     },
     {
-        id: 2,
+        id: 3,
         title: 'E-commerce Website',
         image: ecommerceApp,
         alt: 'E-commerce website interface',
@@ -45,7 +56,7 @@ const projects = [
         route: '/ecommerce'
     },
     {
-        id: 3,
+        id: 4,
         title: 'TextUtils',
         image: textUtils,
         alt: 'TextUtils application interface',
@@ -57,7 +68,7 @@ const projects = [
         route: '/textutils'
     },
     {
-        id: 4,
+        id: 5,
         title: 'CRUD Application',
         image: crudApp,
         alt: 'CRUD application interface',

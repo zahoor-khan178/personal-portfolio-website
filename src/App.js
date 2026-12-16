@@ -9,6 +9,7 @@ import Certifications from './components/Certifications';
 import Services from './components/Services';
 import Contacts from './components/Contacts';
 
+import ShopIT from './components/ShopIT';
 import Budgetapp from './components/Budgetapp';
 import Crudapplication from './components/Crudapplication';
 import Ecommerceapp from './components/Ecommerceapp';
@@ -20,7 +21,7 @@ function AppContent() {
   const location = useLocation();
 
   
-  const hideNavbarPaths = ["/budget", "/crud", "/ecommerce", "/textutils"];
+  const hideNavbarPaths = ["/budget", "/crud", "/ecommerce", "/textutils", "/ShopIT"];
 
   const shouldShowNavbar = !hideNavbarPaths.includes(location.pathname);
 
@@ -30,6 +31,7 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<> <Image /> <About /> <Projects /><Experience/><Skills/><Certifications /><Services/><Contacts/></>} />
+        <Route path="/ShopIT" element={<ShopIT/>} />
         <Route path="/budget" element={<Budgetapp />} />
         <Route path="/crud" element={<Crudapplication />} />
         <Route path="/ecommerce" element={<Ecommerceapp />} />
