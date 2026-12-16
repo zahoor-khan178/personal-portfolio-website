@@ -7,7 +7,7 @@ const Image = () => {
 const handleDownload = () => {
     const link = document.createElement('a');
 
-    link.href = `${process.env.PUBLIC_URL}/Zahoor-CV.pdf`;
+    link.href = `${process.env.PUBLIC_URL}/Zahoor_Khan_CV.pdf`;
     link.setAttribute('download', 'Zahoor_Khan_CV.pdf');
 
     document.body.appendChild(link);
